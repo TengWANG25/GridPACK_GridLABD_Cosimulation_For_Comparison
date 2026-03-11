@@ -1,0 +1,11 @@
+# file...... main_regulator.csv
+# date...... Fri Mar  6 19:21:16 2026
+# user...... (null)
+# host...... (null)
+# target.... regulator 5
+# trigger... (none)
+# interval.. 60
+# limit..... 0
+# timestamp,power_in_A.real,power_in_A.imag,power_in_B.real,power_in_B.imag,power_in_C.real,power_in_C.imag
+2000-09-01 12:00:00 PDT,+4.20152e+06,+437213,+4.02516e+06,+518828,+3.78441e+06,+55342.6
+2000-09-01 12:01:00 PDT,+4.31894e+06,+668043,+4.06362e+06,+754887,+3.773e+06,+123675

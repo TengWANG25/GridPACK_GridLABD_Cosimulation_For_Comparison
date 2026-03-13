@@ -27,5 +27,19 @@ docker run --rm -it \
   /bin/bash -lc 'rm -rf build && cmake -S . -B build && cmake --build build -j4 && helics run --path=ieee8500_gpk_cosim_runner.json'
 
 ```
+For plot:
 
+```
+python plot_gpk_118.py --in gpk_118.csv --out_dir plots
 
+```
+
+# Modification:
+
+- The feeder power is the summed power
+- GridPACK solves the 118-bus case once per time step.
+- The solved positive sequence bus voltage is republished to GridLAB-D as a balanced three phase voltage.
+- Keep the unit dimension consistency while exchanging the date
+- Form the iterative loop for convergence during the outer iteration
+
+One can dig into the `aggregated_cosim_118` folder for more information.

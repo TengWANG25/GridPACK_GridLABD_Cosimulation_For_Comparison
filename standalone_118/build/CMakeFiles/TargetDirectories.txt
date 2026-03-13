@@ -1,0 +1,3 @@
+/work/standalone_118/build/CMakeFiles/tx118_standalone.x.dir
+/work/standalone_118/build/CMakeFiles/edit_cache.dir
+/work/standalone_118/build/CMakeFiles/rebuild_cache.dir

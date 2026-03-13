@@ -1,0 +1,3 @@
+/work/aggregated_cosim_118/build/CMakeFiles/powerflow_agg_ex.x.dir
+/work/aggregated_cosim_118/build/CMakeFiles/edit_cache.dir
+/work/aggregated_cosim_118/build/CMakeFiles/rebuild_cache.dir

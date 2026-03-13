@@ -9,7 +9,7 @@
     {
       "name": "gld_fed",
       "host": "localhost",
-      "exec": "gridlabd.sh IEEE_8500node_allvary.glm",
+      "exec": "gridlabd.sh IEEE_8500node.glm",
       "directory": "."
     },
     {

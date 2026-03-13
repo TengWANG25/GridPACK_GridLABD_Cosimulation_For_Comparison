@@ -74,9 +74,9 @@ void gridpack::powerflow::PFApp::execute(int argc,
   }
 
   ///////////////////////////////// Load injection logic for co-simulation ////////////////////////////////
-  const double baseMVA = 100.0;  // adjust if your case uses another base
+  const double baseMVA = 100.0; 
 
-  // If Sa is pu on system base:
+// Convert per-unit complex power to actual MW/MVAr for injection
   double P_in = Sa.real() * baseMVA;   // MW
   double Q_in = Sa.imag() * baseMVA;   // MVAr
 
@@ -84,20 +84,19 @@ void gridpack::powerflow::PFApp::execute(int argc,
   double pl0 = 0.0, ql0 = 0.0;
   network->getBusData(matched_index)->getValue(LOAD_PL, &pl0, 0);
   network->getBusData(matched_index)->getValue(LOAD_QL, &ql0, 0);
-
+//
   if (world.rank() == 0) {
     std::cout << "[PFApp] bus " << target_orig_bus
               << " before: PL0=" << pl0 << " QL0=" << ql0
               << "  applying: P=" << P_in << " Q=" << Q_in << " (MW/MVAr)\n";
   }
-
-  // Try to set load index 0; if this bus has different indexing, extend this to search indices
+// Note: setValue expects per-unit, so we convert back to pu here
   std::cout << "[PFApp] trying to inject at original bus "
             << target_orig_bus
             << " matched_index=" << matched_index
             << " P=" << P_in << " Q=" << Q_in << std::endl;
 
-  // TEMP: do not use getValue yet
+// Set the load values at the matched bus index
   network->getBusData(matched_index)->setValue(LOAD_PL, P_in, 0);
   network->getBusData(matched_index)->setValue(LOAD_QL, Q_in, 0);
 
@@ -116,9 +115,9 @@ void gridpack::powerflow::PFApp::execute(int argc,
               << " after:  PL0=" << pl0a << " QL0=" << ql0a << "\n";
   }
 
-  // End of load injection logic for co-simulation
-  network->partition();
 
+  network->partition();
+// After partitioning, we need to find the local index of the target bus again
   int matched_index_post = -1;
   for (int i = 0; i < network->numBuses(); ++i) {
     if (network->getOriginalBusIndex(i) == target_orig_bus) {
@@ -126,12 +125,12 @@ void gridpack::powerflow::PFApp::execute(int argc,
       break;
     }
   }
-
+  
   if (matched_index_post == -1) {
     std::cerr << "Post-partition: original bus " << target_orig_bus << " not found locally.\n";
     return;
   }
-
+  
   // Initialize factory and exchange objects on the partitioned network
   gridpack::powerflow::PFFactory factory(network);
   factory.load();

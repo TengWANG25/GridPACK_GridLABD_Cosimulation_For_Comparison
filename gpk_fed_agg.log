@@ -1,0 +1,1517 @@
+HELICS GridPACK aggregated federate created successfully.
+[2026-03-13 17:43:20.763] [console] [info] gridpack::registering Input 
+[2026-03-13 17:43:20.764] [console] [info] gridpack::registering Input 
+[2026-03-13 17:43:20.764] [console] [info] gridpack::registering Input 
+
+GridPACK math module configured on 1 processors
+[Config] DIST_POWER_SCALE=10 TX_P_GAIN=0.83324 TX_Q_GAIN=0.908724 TX_LOAD_MODE=replace TX_TARGET_BUS=2
+[2026-03-13 17:43:21.719] [console] [debug] gridpack (131072)[initializing]::Granting Initialization
+[2026-03-13 17:43:21.719] [console] [debug] gridpack (131072)[initializing]::Granted Time=-9223372036.854776
+[2026-03-13 17:43:21.719] [console] [debug] gridpack[initializing]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:21.719] [console] [debug] gridpack[initializing]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:21.719] [console] [debug] gridpack[initializing]::setting value for gridpack/Vc size 24
+[2026-03-13 17:43:22.050] [console] [debug] gridpack (131072)[initializing]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 0 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:22.050] [console] [debug] gridpack (131072)[initializing]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 0 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:22.050] [console] [debug] gridpack (131072)[initializing]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 0 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:22.050] [console] [debug] gridpack (131072)[executing]::Granting Execution
+[2026-03-13 17:43:22.050] [console] [debug] gridpack (131072)[0]::Granted Time=0
+Aggregated GridPACK federate entered execution mode.
+[2026-03-13 17:43:22.050] [console] [debug] gridpack (131072)[0]::Granted Time=0
+<<xmlcomment>> 
+    Copyright (c) 2013 Battelle Memorial Institute
+    Licensed under modified BSD License. A copy of this license can be found
+    in the LICENSE file in the top level directory of this distribution.
+  </<xmlcomment>>
+<Configuration>
+   <Powerflow>
+      <networkConfiguration> 118.raw </networkConfiguration>
+      <networkUnpartitionedGraph>118_network.dot</networkUnpartitionedGraph>
+      <networkPartitionedGraph>118_partitioned_network.dot</networkPartitionedGraph>
+      <LinearSolver>
+         <SolutionTolerance>1.0e-08</SolutionTolerance>
+         <RelativeTolerance>1.0e-12</RelativeTolerance>
+         <MaxIterations>50</MaxIterations>
+         <PETScPrefix>nrs</PETScPrefix>
+         <PETScOptions>
+        -ksp_monitor
+        -ksp_view
+      </PETScOptions>
+      </LinearSolver>
+      <<xmlcomment>> This is how to specific direct solution via LU
+         decomposition. It only works if SuperLU_Dist is built into
+         PETSc. </<xmlcomment>>
+      <<xmlcomment>> 
+    <LinearSolver>
+      <PETScOptions>
+        -ksp_view
+        -ksp_type richardson
+        -pc_type lu
+        -pc_factor_mat_solver_type superlu_dist
+        -ksp_max_it 1
+      </PETScOptions>
+    </LinearSolver>
+    </<xmlcomment>>
+      <<xmlcomment>> 
+         If UseNewton is true a NewtonRaphsonSolver is
+         used. Otherwise, a PETSc-based NonlinearSolver is
+         used. Configuration parameters for both are included here. 
+    </<xmlcomment>>
+      <UseNewton>false</UseNewton>
+      <NewtonRaphsonSolver>
+         <SolutionTolerance>1.0E-05</SolutionTolerance>
+         <FunctionTolerance>1.0E-05</FunctionTolerance>
+         <MaxIterations>50</MaxIterations>
+         <LinearSolver>
+            <SolutionTolerance>1.0E-10</SolutionTolerance>
+            <RelativeTolerance>1.0e-06</RelativeTolerance>
+            <MaxIterations>50</MaxIterations>
+            <PETScOptions>
+          -ksp_monitor
+          -ksp_view
+        </PETScOptions>
+         </LinearSolver>
+      </NewtonRaphsonSolver>
+      <NonlinearSolver>
+         <SolutionTolerance>1.0E-05</SolutionTolerance>
+         <FunctionTolerance>1.0E-05</FunctionTolerance>
+         <MaxIterations>50</MaxIterations>
+         <PETScOptions>
+        -snes_view
+        -snes_monitor
+        -snes_linesearch_monitor 
+        -snes_linesearch_type basic
+        -ksp_atol 1.0e-10
+        -ksp_rtol 1.0e-06
+        -ksp_monitor
+      </PETScOptions>
+      </NonlinearSolver>
+   </Powerflow>
+</Configuration>
+[AggPF] bus 2 base_load=(20,9) MW/MVAr request=(100.528,10.6537) MW/MVAr mode=replace applied=(100.528,10.6537)
+0: I have 118 buses and 179 branches
+  Residual norms for nrs_ solve.
+  0 KSP Residual norm 5.614002947271e-02 
+  1 KSP Residual norm 3.368857235519e-02 
+  2 KSP Residual norm 2.149659402655e-02 
+  3 KSP Residual norm 1.678406800134e-02 
+  4 KSP Residual norm 1.494136835037e-02 
+  5 KSP Residual norm 1.300113787175e-02 
+  6 KSP Residual norm 8.933765970824e-03 
+  7 KSP Residual norm 6.503430792618e-03 
+  8 KSP Residual norm 5.489113580852e-03 
+  9 KSP Residual norm 3.981658482597e-03 
+ 10 KSP Residual norm 2.361122529749e-03 
+ 11 KSP Residual norm 1.997284373848e-03 
+ 12 KSP Residual norm 1.433074259900e-03 
+ 13 KSP Residual norm 1.008085983581e-03 
+ 14 KSP Residual norm 5.552128045662e-04 
+ 15 KSP Residual norm 3.389369868978e-04 
+ 16 KSP Residual norm 2.070851085348e-04 
+ 17 KSP Residual norm 6.303000322687e-05 
+ 18 KSP Residual norm 2.433265757045e-05 
+ 19 KSP Residual norm 1.239392197171e-05 
+ 20 KSP Residual norm 6.061434681697e-06 
+ 21 KSP Residual norm 2.598941027344e-06 
+ 22 KSP Residual norm 9.668951979458e-07 
+ 23 KSP Residual norm 3.039551057026e-07 
+ 24 KSP Residual norm 1.342871005290e-07 
+ 25 KSP Residual norm 7.881865577053e-08 
+ 26 KSP Residual norm 4.277591503577e-08 
+ 27 KSP Residual norm 1.550690666535e-08 
+ 28 KSP Residual norm 3.519122622779e-09 
+KSP Object: (nrs_) 1 MPI processes
+  type: gmres
+    restart=30, using Classical (unmodified) Gram-Schmidt Orthogonalization with no iterative refinement
+    happy breakdown tolerance 1e-30
+  maximum iterations=50, nonzero initial guess
+  tolerances:  relative=1e-12, absolute=1e-08, divergence=10000.
+  left preconditioning
+  using PRECONDITIONED norm type for convergence test
+PC Object: (nrs_) 1 MPI processes
+  type: ilu
+    out-of-place factorization
+    0 levels of fill
+    tolerance for zero pivot 2.22045e-14
+    matrix ordering: natural
+    factor fill ratio given 1., needed 1.
+      Factored matrix follows:
+        Mat Object: 1 MPI processes
+          type: seqaij
+          rows=402, cols=402
+          package used to perform factorization: petsc
+          total: nonzeros=5388, allocated nonzeros=5388
+            using I-node routines: found 117 nodes, limit used is 5
+  linear system matrix = precond matrix:
+  Mat Object: 1 MPI processes
+    type: seqaij
+    rows=402, cols=402
+    total: nonzeros=5388, allocated nonzeros=24120
+    total number of mallocs used during MatSetValues calls=0
+      using I-node routines: found 117 nodes, limit used is 5
+  Residual norms for nrs_ solve.
+  0 KSP Residual norm 1.749266251191e-03 
+  1 KSP Residual norm 9.190883125402e-04 
+  2 KSP Residual norm 6.582695521488e-04 
+  3 KSP Residual norm 5.867777634940e-04 
+  4 KSP Residual norm 5.122913871060e-04 
+  5 KSP Residual norm 4.714933380723e-04 
+  6 KSP Residual norm 3.956864372645e-04 
+  7 KSP Residual norm 2.834363144340e-04 
+  8 KSP Residual norm 1.999389452866e-04 
+  9 KSP Residual norm 1.375830829305e-04 
+ 10 KSP Residual norm 9.999501528272e-05 
+ 11 KSP Residual norm 7.245568250464e-05 
+ 12 KSP Residual norm 5.497944817695e-05 
+ 13 KSP Residual norm 3.875011868754e-05 
+ 14 KSP Residual norm 1.608142988155e-05 
+ 15 KSP Residual norm 7.794172885982e-06 
+ 16 KSP Residual norm 4.867890626854e-06 
+ 17 KSP Residual norm 2.748174995719e-06 
+ 18 KSP Residual norm 1.666180071058e-06 
+ 19 KSP Residual norm 8.168404431371e-07 
+ 20 KSP Residual norm 3.718658965802e-07 
+ 21 KSP Residual norm 1.909810067588e-07 
+ 22 KSP Residual norm 1.021050169392e-07 
+ 23 KSP Residual norm 3.301146538426e-08 
+ 24 KSP Residual norm 1.134439319263e-08 
+ 25 KSP Residual norm 5.049596851458e-09 
+KSP Object: (nrs_) 1 MPI processes
+  type: gmres
+    restart=30, using Classical (unmodified) Gram-Schmidt Orthogonalization with no iterative refinement
+    happy breakdown tolerance 1e-30
+  maximum iterations=50, nonzero initial guess
+  tolerances:  relative=1e-12, absolute=1e-08, divergence=10000.
+  left preconditioning
+  using PRECONDITIONED norm type for convergence test
+PC Object: (nrs_) 1 MPI processes
+  type: ilu
+    out-of-place factorization
+    0 levels of fill
+    tolerance for zero pivot 2.22045e-14
+    matrix ordering: natural
+    factor fill ratio given 1., needed 1.
+      Factored matrix follows:
+        Mat Object: 1 MPI processes
+          type: seqaij
+          rows=402, cols=402
+          package used to perform factorization: petsc
+          total: nonzeros=5388, allocated nonzeros=5388
+            using I-node routines: found 117 nodes, limit used is 5
+  linear system matrix = precond matrix:
+  Mat Object: 1 MPI processes
+    type: seqaij
+    rows=402, cols=402
+    total: nonzeros=5388, allocated nonzeros=24120
+    total number of mallocs used during MatSetValues calls=0
+      using I-node routines: found 117 nodes, limit used is 5
+  Residual norms for nrs_ solve.
+  0 KSP Residual norm 2.565910009811e-06 
+  1 KSP Residual norm 1.460623730180e-06 
+  2 KSP Residual norm 1.105946325808e-06 
+  3 KSP Residual norm 9.744560516975e-07 
+  4 KSP Residual norm 8.177455232162e-07 
+  5 KSP Residual norm 7.492183905434e-07 
+  6 KSP Residual norm 6.605179869252e-07 
+  7 KSP Residual norm 5.013623373528e-07 
+  8 KSP Residual norm 3.887413072637e-07 
+  9 KSP Residual norm 2.686773976596e-07 
+ 10 KSP Residual norm 1.940378525281e-07 
+ 11 KSP Residual norm 1.456624018014e-07 
+ 12 KSP Residual norm 1.180368801849e-07 
+ 13 KSP Residual norm 8.538660741847e-08 
+ 14 KSP Residual norm 4.376801238759e-08 
+ 15 KSP Residual norm 1.930008332396e-08 
+ 16 KSP Residual norm 1.236295485401e-08 
+ 17 KSP Residual norm 6.023426986447e-09 
+KSP Object: (nrs_) 1 MPI processes
+  type: gmres
+    restart=30, using Classical (unmodified) Gram-Schmidt Orthogonalization with no iterative refinement
+    happy breakdown tolerance 1e-30
+  maximum iterations=50, nonzero initial guess
+  tolerances:  relative=1e-12, absolute=1e-08, divergence=10000.
+  left preconditioning
+  using PRECONDITIONED norm type for convergence test
+PC Object: (nrs_) 1 MPI processes
+  type: ilu
+    out-of-place factorization
+    0 levels of fill
+    tolerance for zero pivot 2.22045e-14
+    matrix ordering: natural
+    factor fill ratio given 1., needed 1.
+      Factored matrix follows:
+        Mat Object: 1 MPI processes
+          type: seqaij
+          rows=402, cols=402
+          package used to perform factorization: petsc
+          total: nonzeros=5388, allocated nonzeros=5388
+            using I-node routines: found 117 nodes, limit used is 5
+  linear system matrix = precond matrix:
+  Mat Object: 1 MPI processes
+    type: seqaij
+    rows=402, cols=402
+    total: nonzeros=5388, allocated nonzeros=24120
+    total number of mallocs used during MatSetValues calls=0
+      using I-node routines: found 117 nodes, limit used is 5
+  Residual norms for nrs_ solve.
+  0 KSP Residual norm 6.023448487307e-09 
+KSP Object: (nrs_) 1 MPI processes
+  type: gmres
+    restart=30, using Classical (unmodified) Gram-Schmidt Orthogonalization with no iterative refinement
+    happy breakdown tolerance 1e-30
+  maximum iterations=50, nonzero initial guess
+  tolerances:  relative=1e-12, absolute=1e-08, divergence=10000.
+  left preconditioning
+  using PRECONDITIONED norm type for convergence test
+PC Object: (nrs_) 1 MPI processes
+  type: ilu
+    out-of-place factorization
+    0 levels of fill
+    tolerance for zero pivot 2.22045e-14
+    matrix ordering: natural
+    factor fill ratio given 1., needed 1.
+      Factored matrix follows:
+        Mat Object: 1 MPI processes
+          type: seqaij
+          rows=402, cols=402
+          package used to perform factorization: petsc
+          total: nonzeros=5388, allocated nonzeros=5388
+            using I-node routines: found 117 nodes, limit used is 5
+  linear system matrix = precond matrix:
+  Mat Object: 1 MPI processes
+    type: seqaij
+    rows=402, cols=402
+    total: nonzeros=5388, allocated nonzeros=24120
+    total number of mallocs used during MatSetValues calls=0
+      using I-node routines: found 117 nodes, limit used is 5
+[2026-03-13 17:43:22.101] [console] [debug] gridpack[0]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:22.101] [console] [debug] gridpack[0]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:22.101] [console] [debug] gridpack[0]::setting value for gridpack/Vc size 24
+[2026-03-13 17:43:22.101] [console] [debug] gridpack (131072)[0]::Granted Time=0
+<<xmlcomment>> 
+    Copyright (c) 2013 Battelle Memorial Institute
+    Licensed under modified BSD License. A copy of this license can be found
+    in the LICENSE file in the top level directory of this distribution.
+  </<xmlcomment>>
+<Configuration>
+   <Powerflow>
+      <networkConfiguration> 118.raw </networkConfiguration>
+      <networkUnpartitionedGraph>118_network.dot</networkUnpartitionedGraph>
+      <networkPartitionedGraph>118_partitioned_network.dot</networkPartitionedGraph>
+      <LinearSolver>
+         <SolutionTolerance>1.0e-08</SolutionTolerance>
+         <RelativeTolerance>1.0e-12</RelativeTolerance>
+         <MaxIterations>50</MaxIterations>
+         <PETScPrefix>nrs</PETScPrefix>
+         <PETScOptions>
+        -ksp_monitor
+        -ksp_view
+      </PETScOptions>
+      </LinearSolver>
+      <<xmlcomment>> This is how to specific direct solution via LU
+         decomposition. It only works if SuperLU_Dist is built into
+         PETSc. </<xmlcomment>>
+      <<xmlcomment>> 
+    <LinearSolver>
+      <PETScOptions>
+        -ksp_view
+        -ksp_type richardson
+        -pc_type lu
+        -pc_factor_mat_solver_type superlu_dist
+        -ksp_max_it 1
+      </PETScOptions>
+    </LinearSolver>
+    </<xmlcomment>>
+      <<xmlcomment>> 
+         If UseNewton is true a NewtonRaphsonSolver is
+         used. Otherwise, a PETSc-based NonlinearSolver is
+         used. Configuration parameters for both are included here. 
+    </<xmlcomment>>
+      <UseNewton>false</UseNewton>
+      <NewtonRaphsonSolver>
+         <SolutionTolerance>1.0E-05</SolutionTolerance>
+         <FunctionTolerance>1.0E-05</FunctionTolerance>
+         <MaxIterations>50</MaxIterations>
+         <LinearSolver>
+            <SolutionTolerance>1.0E-10</SolutionTolerance>
+            <RelativeTolerance>1.0e-06</RelativeTolerance>
+            <MaxIterations>50</MaxIterations>
+            <PETScOptions>
+          -ksp_monitor
+          -ksp_view
+        </PETScOptions>
+         </LinearSolver>
+      </NewtonRaphsonSolver>
+      <NonlinearSolver>
+         <SolutionTolerance>1.0E-05</SolutionTolerance>
+         <FunctionTolerance>1.0E-05</FunctionTolerance>
+         <MaxIterations>50</MaxIterations>
+         <PETScOptions>
+        -snes_view
+        -snes_monitor
+        -snes_linesearch_monitor 
+        -snes_linesearch_type basic
+        -ksp_atol 1.0e-10
+        -ksp_rtol 1.0e-06
+        -ksp_monitor
+      </PETScOptions>
+      </NonlinearSolver>
+   </Powerflow>
+</Configuration>
+<<xmlcomment>> 
+    Copyright (c) 2013 Battelle Memorial Institute
+    Licensed under modified BSD License. A copy of this license can be found
+    in the LICENSE file in the top level directory of this distribution.
+  </<xmlcomment>>
+<Configuration>
+   <Powerflow>
+      <networkConfiguration> 118.raw </networkConfiguration>
+      <networkUnpartitionedGraph>118_network.dot</networkUnpartitionedGraph>
+      <networkPartitionedGraph>118_partitioned_network.dot</networkPartitionedGraph>
+      <LinearSolver>
+         <SolutionTolerance>1.0e-08</SolutionTolerance>
+         <RelativeTolerance>1.0e-12</RelativeTolerance>
+         <MaxIterations>50</MaxIterations>
+         <PETScPrefix>nrs</PETScPrefix>
+         <PETScOptions>
+        -ksp_monitor
+        -ksp_view
+      </PETScOptions>
+      </LinearSolver>
+      <<xmlcomment>> This is how to specific direct solution via LU
+         decomposition. It only works if SuperLU_Dist is built into
+         PETSc. </<xmlcomment>>
+      <<xmlcomment>> 
+    <LinearSolver>
+      <PETScOptions>
+        -ksp_view
+        -ksp_type richardson
+        -pc_type lu
+        -pc_factor_mat_solver_type superlu_dist
+        -ksp_max_it 1
+      </PETScOptions>
+    </LinearSolver>
+    </<xmlcomment>>
+      <<xmlcomment>> 
+         If UseNewton is true a NewtonRaphsonSolver is
+         used. Otherwise, a PETSc-based NonlinearSolver is
+         used. Configuration parameters for both are included here. 
+    </<xmlcomment>>
+      <UseNewton>false</UseNewton>
+      <NewtonRaphsonSolver>
+         <SolutionTolerance>1.0E-05</SolutionTolerance>
+         <FunctionTolerance>1.0E-05</FunctionTolerance>
+         <MaxIterations>50</MaxIterations>
+         <LinearSolver>
+            <SolutionTolerance>1.0E-10</SolutionTolerance>
+            <RelativeTolerance>1.0e-06</RelativeTolerance>
+            <MaxIterations>50</MaxIterations>
+            <PETScOptions>
+          -ksp_monitor
+          -ksp_view
+        </PETScOptions>
+         </LinearSolver>
+      </NewtonRaphsonSolver>
+      <NonlinearSolver>
+         <SolutionTolerance>1.0E-05</SolutionTolerance>
+         <FunctionTolerance>1.0E-05</FunctionTolerance>
+         <MaxIterations>50</MaxIterations>
+         <PETScOptions>
+        -snes_view
+        -snes_monitor
+        -snes_linesearch_monitor 
+        -snes_linesearch_type basic
+        -ksp_atol 1.0e-10
+        -ksp_rtol 1.0e-06
+        -ksp_monitor
+      </PETScOptions>
+      </NonlinearSolver>
+   </Powerflow>
+</Configuration>
+[AggPF] bus 2 base_load=(20,9) MW/MVAr request=(100.528,10.6537) MW/MVAr mode=replace applied=(100.528,10.6537)
+0: I have 118 buses and 179 branches
+  Residual norms for nrs_ solve.
+  0 KSP Residual norm 5.614002947271e-02 
+  1 KSP Residual norm 3.368857235519e-02 
+  2 KSP Residual norm 2.149659402655e-02 
+  3 KSP Residual norm 1.678406800134e-02 
+  4 KSP Residual norm 1.494136835037e-02 
+  5 KSP Residual norm 1.300113787175e-02 
+  6 KSP Residual norm 8.933765970824e-03 
+  7 KSP Residual norm 6.503430792618e-03 
+  8 KSP Residual norm 5.489113580852e-03 
+  9 KSP Residual norm 3.981658482597e-03 
+ 10 KSP Residual norm 2.361122529749e-03 
+ 11 KSP Residual norm 1.997284373848e-03 
+ 12 KSP Residual norm 1.433074259900e-03 
+ 13 KSP Residual norm 1.008085983581e-03 
+ 14 KSP Residual norm 5.552128045662e-04 
+ 15 KSP Residual norm 3.389369868978e-04 
+ 16 KSP Residual norm 2.070851085348e-04 
+ 17 KSP Residual norm 6.303000322687e-05 
+ 18 KSP Residual norm 2.433265757045e-05 
+ 19 KSP Residual norm 1.239392197171e-05 
+ 20 KSP Residual norm 6.061434681697e-06 
+ 21 KSP Residual norm 2.598941027344e-06 
+ 22 KSP Residual norm 9.668951979458e-07 
+ 23 KSP Residual norm 3.039551057026e-07 
+ 24 KSP Residual norm 1.342871005290e-07 
+ 25 KSP Residual norm 7.881865577053e-08 
+ 26 KSP Residual norm 4.277591503577e-08 
+ 27 KSP Residual norm 1.550690666535e-08 
+ 28 KSP Residual norm 3.519122622779e-09 
+KSP Object: (nrs_) 1 MPI processes
+  type: gmres
+    restart=30, using Classical (unmodified) Gram-Schmidt Orthogonalization with no iterative refinement
+    happy breakdown tolerance 1e-30
+  maximum iterations=50, nonzero initial guess
+  tolerances:  relative=1e-12, absolute=1e-08, divergence=10000.
+  left preconditioning
+  using PRECONDITIONED norm type for convergence test
+PC Object: (nrs_) 1 MPI processes
+  type: ilu
+    out-of-place factorization
+    0 levels of fill
+    tolerance for zero pivot 2.22045e-14
+    matrix ordering: natural
+    factor fill ratio given 1., needed 1.
+      Factored matrix follows:
+        Mat Object: 1 MPI processes
+          type: seqaij
+          rows=402, cols=402
+          package used to perform factorization: petsc
+          total: nonzeros=5388, allocated nonzeros=5388
+            using I-node routines: found 117 nodes, limit used is 5
+  linear system matrix = precond matrix:
+  Mat Object: 1 MPI processes
+    type: seqaij
+    rows=402, cols=402
+    total: nonzeros=5388, allocated nonzeros=24120
+    total number of mallocs used during MatSetValues calls=0
+      using I-node routines: found 117 nodes, limit used is 5
+  Residual norms for nrs_ solve.
+  0 KSP Residual norm 1.749266251191e-03 
+  1 KSP Residual norm 9.190883125402e-04 
+  2 KSP Residual norm 6.582695521488e-04 
+  3 KSP Residual norm 5.867777634940e-04 
+  4 KSP Residual norm 5.122913871060e-04 
+  5 KSP Residual norm 4.714933380723e-04 
+  6 KSP Residual norm 3.956864372645e-04 
+  7 KSP Residual norm 2.834363144340e-04 
+  8 KSP Residual norm 1.999389452866e-04 
+  9 KSP Residual norm 1.375830829305e-04 
+ 10 KSP Residual norm 9.999501528272e-05 
+ 11 KSP Residual norm 7.245568250464e-05 
+ 12 KSP Residual norm 5.497944817695e-05 
+ 13 KSP Residual norm 3.875011868754e-05 
+ 14 KSP Residual norm 1.608142988155e-05 
+ 15 KSP Residual norm 7.794172885982e-06 
+ 16 KSP Residual norm 4.867890626854e-06 
+ 17 KSP Residual norm 2.748174995719e-06 
+ 18 KSP Residual norm 1.666180071058e-06 
+ 19 KSP Residual norm 8.168404431371e-07 
+ 20 KSP Residual norm 3.718658965802e-07 
+ 21 KSP Residual norm 1.909810067588e-07 
+ 22 KSP Residual norm 1.021050169392e-07 
+ 23 KSP Residual norm 3.301146538426e-08 
+ 24 KSP Residual norm 1.134439319263e-08 
+ 25 KSP Residual norm 5.049596851458e-09 
+KSP Object: (nrs_) 1 MPI processes
+  type: gmres
+    restart=30, using Classical (unmodified) Gram-Schmidt Orthogonalization with no iterative refinement
+    happy breakdown tolerance 1e-30
+  maximum iterations=50, nonzero initial guess
+  tolerances:  relative=1e-12, absolute=1e-08, divergence=10000.
+  left preconditioning
+  using PRECONDITIONED norm type for convergence test
+PC Object: (nrs_) 1 MPI processes
+  type: ilu
+    out-of-place factorization
+    0 levels of fill
+    tolerance for zero pivot 2.22045e-14
+    matrix ordering: natural
+    factor fill ratio given 1., needed 1.
+      Factored matrix follows:
+        Mat Object: 1 MPI processes
+          type: seqaij
+          rows=402, cols=402
+          package used to perform factorization: petsc
+          total: nonzeros=5388, allocated nonzeros=5388
+            using I-node routines: found 117 nodes, limit used is 5
+  linear system matrix = precond matrix:
+  Mat Object: 1 MPI processes
+    type: seqaij
+    rows=402, cols=402
+    total: nonzeros=5388, allocated nonzeros=24120
+    total number of mallocs used during MatSetValues calls=0
+      using I-node routines: found 117 nodes, limit used is 5
+  Residual norms for nrs_ solve.
+  0 KSP Residual norm 2.565910009811e-06 
+  1 KSP Residual norm 1.460623730180e-06 
+  2 KSP Residual norm 1.105946325808e-06 
+  3 KSP Residual norm 9.744560516975e-07 
+  4 KSP Residual norm 8.177455232162e-07 
+  5 KSP Residual norm 7.492183905434e-07 
+  6 KSP Residual norm 6.605179869252e-07 
+  7 KSP Residual norm 5.013623373528e-07 
+  8 KSP Residual norm 3.887413072637e-07 
+  9 KSP Residual norm 2.686773976596e-07 
+ 10 KSP Residual norm 1.940378525281e-07 
+ 11 KSP Residual norm 1.456624018014e-07 
+ 12 KSP Residual norm 1.180368801849e-07 
+ 13 KSP Residual norm 8.538660741847e-08 
+ 14 KSP Residual norm 4.376801238759e-08 
+ 15 KSP Residual norm 1.930008332396e-08 
+ 16 KSP Residual norm 1.236295485401e-08 
+ 17 KSP Residual norm 6.023426986447e-09 
+KSP Object: (nrs_) 1 MPI processes
+  type: gmres
+    restart=30, using Classical (unmodified) Gram-Schmidt Orthogonalization with no iterative refinement
+    happy breakdown tolerance 1e-30
+  maximum iterations=50, nonzero initial guess
+  tolerances:  relative=1e-12, absolute=1e-08, divergence=10000.
+  left preconditioning
+  using PRECONDITIONED norm type for convergence test
+PC Object: (nrs_) 1 MPI processes
+  type: ilu
+    out-of-place factorization
+    0 levels of fill
+    tolerance for zero pivot 2.22045e-14
+    matrix ordering: natural
+    factor fill ratio given 1., needed 1.
+      Factored matrix follows:
+        Mat Object: 1 MPI processes
+          type: seqaij
+          rows=402, cols=402
+          package used to perform factorization: petsc
+          total: nonzeros=5388, allocated nonzeros=5388
+            using I-node routines: found 117 nodes, limit used is 5
+  linear system matrix = precond matrix:
+  Mat Object: 1 MPI processes
+    type: seqaij
+    rows=402, cols=402
+    total: nonzeros=5388, allocated nonzeros=24120
+    total number of mallocs used during MatSetValues calls=0
+      using I-node routines: found 117 nodes, limit used is 5
+  Residual norms for nrs_ solve.
+  0 KSP Residual norm 6.023448487307e-09 
+KSP Object: (nrs_) 1 MPI processes
+  type: gmres
+    restart=30, using Classical (unmodified) Gram-Schmidt Orthogonalization with no iterative refinement
+    happy breakdown tolerance 1e-30
+  maximum iterations=50, nonzero initial guess
+  tolerances:  relative=1e-12, absolute=1e-08, divergence=10000.
+  left preconditioning
+  using PRECONDITIONED norm type for convergence test
+PC Object: (nrs_) 1 MPI processes
+  type: ilu
+    out-of-place factorization
+    0 levels of fill
+    tolerance for zero pivot 2.22045e-14
+    matrix ordering: natural
+    factor fill ratio given 1., needed 1.
+      Factored matrix follows:
+        Mat Object: 1 MPI processes
+          type: seqaij
+          rows=402, cols=402
+          package used to perform factorization: petsc
+          total: nonzeros=5388, allocated nonzeros=5388
+            using I-node routines: found 117 nodes, limit used is 5
+  linear system matrix = precond matrix:
+  Mat Object: 1 MPI processes
+    type: seqaij
+    rows=402, cols=402
+    total: nonzeros=5388, allocated nonzeros=24120
+    total number of mallocs used during MatSetValues calls=0
+      using I-node routines: found 117 nodes, limit used is 5
+[2026-03-13 17:43:22.118] [console] [debug] gridpack[0]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:22.118] [console] [debug] gridpack[0]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:22.118] [console] [debug] gridpack[0]::setting value for gridpack/Vc size 24
+[2026-03-13 17:43:22.612] [console] [debug] gridpack (131072)[0]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 1 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:22.612] [console] [debug] gridpack (131072)[0]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 1 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:22.612] [console] [debug] gridpack (131072)[0]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 1 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:22.612] [console] [debug] gridpack (131072)[1]::Granted Time=1
+<<xmlcomment>> 
+    Copyright (c) 2013 Battelle Memorial Institute
+    Licensed under modified BSD License. A copy of this license can be found
+    in the LICENSE file in the top level directory of this distribution.
+  </<xmlcomment>>
+<Configuration>
+   <Powerflow>
+      <networkConfiguration> 118.raw </networkConfiguration>
+      <networkUnpartitionedGraph>118_network.dot</networkUnpartitionedGraph>
+      <networkPartitionedGraph>118_partitioned_network.dot</networkPartitionedGraph>
+      <LinearSolver>
+         <SolutionTolerance>1.0e-08</SolutionTolerance>
+         <RelativeTolerance>1.0e-12</RelativeTolerance>
+         <MaxIterations>50</MaxIterations>
+         <PETScPrefix>nrs</PETScPrefix>
+         <PETScOptions>
+        -ksp_monitor
+        -ksp_view
+      </PETScOptions>
+      </LinearSolver>
+      <<xmlcomment>> This is how to specific direct solution via LU
+         decomposition. It only works if SuperLU_Dist is built into
+         PETSc. </<xmlcomment>>
+      <<xmlcomment>> 
+    <LinearSolver>
+      <PETScOptions>
+        -ksp_view
+        -ksp_type richardson
+        -pc_type lu
+        -pc_factor_mat_solver_type superlu_dist
+        -ksp_max_it 1
+      </PETScOptions>
+    </LinearSolver>
+    </<xmlcomment>>
+      <<xmlcomment>> 
+         If UseNewton is true a NewtonRaphsonSolver is
+         used. Otherwise, a PETSc-based NonlinearSolver is
+         used. Configuration parameters for both are included here. 
+    </<xmlcomment>>
+      <UseNewton>false</UseNewton>
+      <NewtonRaphsonSolver>
+         <SolutionTolerance>1.0E-05</SolutionTolerance>
+         <FunctionTolerance>1.0E-05</FunctionTolerance>
+         <MaxIterations>50</MaxIterations>
+         <LinearSolver>
+            <SolutionTolerance>1.0E-10</SolutionTolerance>
+            <RelativeTolerance>1.0e-06</RelativeTolerance>
+            <MaxIterations>50</MaxIterations>
+            <PETScOptions>
+          -ksp_monitor
+          -ksp_view
+        </PETScOptions>
+         </LinearSolver>
+      </NewtonRaphsonSolver>
+      <NonlinearSolver>
+         <SolutionTolerance>1.0E-05</SolutionTolerance>
+         <FunctionTolerance>1.0E-05</FunctionTolerance>
+         <MaxIterations>50</MaxIterations>
+         <PETScOptions>
+        -snes_view
+        -snes_monitor
+        -snes_linesearch_monitor 
+        -snes_linesearch_type basic
+        -ksp_atol 1.0e-10
+        -ksp_rtol 1.0e-06
+        -ksp_monitor
+      </PETScOptions>
+      </NonlinearSolver>
+   </Powerflow>
+</Configuration>
+<<xmlcomment>> 
+    Copyright (c) 2013 Battelle Memorial Institute
+    Licensed under modified BSD License. A copy of this license can be found
+    in the LICENSE file in the top level directory of this distribution.
+  </<xmlcomment>>
+<Configuration>
+   <Powerflow>
+      <networkConfiguration> 118.raw </networkConfiguration>
+      <networkUnpartitionedGraph>118_network.dot</networkUnpartitionedGraph>
+      <networkPartitionedGraph>118_partitioned_network.dot</networkPartitionedGraph>
+      <LinearSolver>
+         <SolutionTolerance>1.0e-08</SolutionTolerance>
+         <RelativeTolerance>1.0e-12</RelativeTolerance>
+         <MaxIterations>50</MaxIterations>
+         <PETScPrefix>nrs</PETScPrefix>
+         <PETScOptions>
+        -ksp_monitor
+        -ksp_view
+      </PETScOptions>
+      </LinearSolver>
+      <<xmlcomment>> This is how to specific direct solution via LU
+         decomposition. It only works if SuperLU_Dist is built into
+         PETSc. </<xmlcomment>>
+      <<xmlcomment>> 
+    <LinearSolver>
+      <PETScOptions>
+        -ksp_view
+        -ksp_type richardson
+        -pc_type lu
+        -pc_factor_mat_solver_type superlu_dist
+        -ksp_max_it 1
+      </PETScOptions>
+    </LinearSolver>
+    </<xmlcomment>>
+      <<xmlcomment>> 
+         If UseNewton is true a NewtonRaphsonSolver is
+         used. Otherwise, a PETSc-based NonlinearSolver is
+         used. Configuration parameters for both are included here. 
+    </<xmlcomment>>
+      <UseNewton>false</UseNewton>
+      <NewtonRaphsonSolver>
+         <SolutionTolerance>1.0E-05</SolutionTolerance>
+         <FunctionTolerance>1.0E-05</FunctionTolerance>
+         <MaxIterations>50</MaxIterations>
+         <LinearSolver>
+            <SolutionTolerance>1.0E-10</SolutionTolerance>
+            <RelativeTolerance>1.0e-06</RelativeTolerance>
+            <MaxIterations>50</MaxIterations>
+            <PETScOptions>
+          -ksp_monitor
+          -ksp_view
+        </PETScOptions>
+         </LinearSolver>
+      </NewtonRaphsonSolver>
+      <NonlinearSolver>
+         <SolutionTolerance>1.0E-05</SolutionTolerance>
+         <FunctionTolerance>1.0E-05</FunctionTolerance>
+         <MaxIterations>50</MaxIterations>
+         <PETScOptions>
+        -snes_view
+        -snes_monitor
+        -snes_linesearch_monitor 
+        -snes_linesearch_type basic
+        -ksp_atol 1.0e-10
+        -ksp_rtol 1.0e-06
+        -ksp_monitor
+      </PETScOptions>
+      </NonlinearSolver>
+   </Powerflow>
+</Configuration>
+<<xmlcomment>> 
+    Copyright (c) 2013 Battelle Memorial Institute
+    Licensed under modified BSD License. A copy of this license can be found
+    in the LICENSE file in the top level directory of this distribution.
+  </<xmlcomment>>
+<Configuration>
+   <Powerflow>
+      <networkConfiguration> 118.raw </networkConfiguration>
+      <networkUnpartitionedGraph>118_network.dot</networkUnpartitionedGraph>
+      <networkPartitionedGraph>118_partitioned_network.dot</networkPartitionedGraph>
+      <LinearSolver>
+         <SolutionTolerance>1.0e-08</SolutionTolerance>
+         <RelativeTolerance>1.0e-12</RelativeTolerance>
+         <MaxIterations>50</MaxIterations>
+         <PETScPrefix>nrs</PETScPrefix>
+         <PETScOptions>
+        -ksp_monitor
+        -ksp_view
+      </PETScOptions>
+      </LinearSolver>
+      <<xmlcomment>> This is how to specific direct solution via LU
+         decomposition. It only works if SuperLU_Dist is built into
+         PETSc. </<xmlcomment>>
+      <<xmlcomment>> 
+    <LinearSolver>
+      <PETScOptions>
+        -ksp_view
+        -ksp_type richardson
+        -pc_type lu
+        -pc_factor_mat_solver_type superlu_dist
+        -ksp_max_it 1
+      </PETScOptions>
+    </LinearSolver>
+    </<xmlcomment>>
+      <<xmlcomment>> 
+         If UseNewton is true a NewtonRaphsonSolver is
+         used. Otherwise, a PETSc-based NonlinearSolver is
+         used. Configuration parameters for both are included here. 
+    </<xmlcomment>>
+      <UseNewton>false</UseNewton>
+      <NewtonRaphsonSolver>
+         <SolutionTolerance>1.0E-05</SolutionTolerance>
+         <FunctionTolerance>1.0E-05</FunctionTolerance>
+         <MaxIterations>50</MaxIterations>
+         <LinearSolver>
+            <SolutionTolerance>1.0E-10</SolutionTolerance>
+            <RelativeTolerance>1.0e-06</RelativeTolerance>
+            <MaxIterations>50</MaxIterations>
+            <PETScOptions>
+          -ksp_monitor
+          -ksp_view
+        </PETScOptions>
+         </LinearSolver>
+      </NewtonRaphsonSolver>
+      <NonlinearSolver>
+         <SolutionTolerance>1.0E-05</SolutionTolerance>
+         <FunctionTolerance>1.0E-05</FunctionTolerance>
+         <MaxIterations>50</MaxIterations>
+         <PETScOptions>
+        -snes_view
+        -snes_monitor
+        -snes_linesearch_monitor 
+        -snes_linesearch_type basic
+        -ksp_atol 1.0e-10
+        -ksp_rtol 1.0e-06
+        -ksp_monitor
+      </PETScOptions>
+      </NonlinearSolver>
+   </Powerflow>
+</Configuration>
+[AggPF] bus 2 base_load=(20,9) MW/MVAr request=(102.309,17.7465) MW/MVAr mode=replace applied=(102.309,17.7465)
+0: I have 118 buses and 179 branches
+  Residual norms for nrs_ solve.
+  0 KSP Residual norm 5.736829571390e-02 
+  1 KSP Residual norm 3.444952131225e-02 
+  2 KSP Residual norm 2.215539096142e-02 
+  3 KSP Residual norm 1.719312264378e-02 
+  4 KSP Residual norm 1.528496428694e-02 
+  5 KSP Residual norm 1.330127579638e-02 
+  6 KSP Residual norm 9.131293732434e-03 
+  7 KSP Residual norm 6.670201506197e-03 
+  8 KSP Residual norm 5.608494023393e-03 
+  9 KSP Residual norm 4.081930236672e-03 
+ 10 KSP Residual norm 2.420046405971e-03 
+ 11 KSP Residual norm 2.045040304928e-03 
+ 12 KSP Residual norm 1.466570536638e-03 
+ 13 KSP Residual norm 1.032261968245e-03 
+ 14 KSP Residual norm 5.687993832032e-04 
+ 15 KSP Residual norm 3.462099391459e-04 
+ 16 KSP Residual norm 2.122061121680e-04 
+ 17 KSP Residual norm 6.411880292985e-05 
+ 18 KSP Residual norm 2.474323033274e-05 
+ 19 KSP Residual norm 1.269627882508e-05 
+ 20 KSP Residual norm 6.148130166432e-06 
+ 21 KSP Residual norm 2.651141656567e-06 
+ 22 KSP Residual norm 9.556014034413e-07 
+ 23 KSP Residual norm 3.088246571624e-07 
+ 24 KSP Residual norm 1.369488447684e-07 
+ 25 KSP Residual norm 8.024431698726e-08 
+ 26 KSP Residual norm 4.394217047166e-08 
+ 27 KSP Residual norm 1.527976282141e-08 
+ 28 KSP Residual norm 3.678607623977e-09 
+KSP Object: (nrs_) 1 MPI processes
+  type: gmres
+    restart=30, using Classical (unmodified) Gram-Schmidt Orthogonalization with no iterative refinement
+    happy breakdown tolerance 1e-30
+  maximum iterations=50, nonzero initial guess
+  tolerances:  relative=1e-12, absolute=1e-08, divergence=10000.
+  left preconditioning
+  using PRECONDITIONED norm type for convergence test
+PC Object: (nrs_) 1 MPI processes
+  type: ilu
+    out-of-place factorization
+    0 levels of fill
+    tolerance for zero pivot 2.22045e-14
+    matrix ordering: natural
+    factor fill ratio given 1., needed 1.
+      Factored matrix follows:
+        Mat Object: 1 MPI processes
+          type: seqaij
+          rows=402, cols=402
+          package used to perform factorization: petsc
+          total: nonzeros=5388, allocated nonzeros=5388
+            using I-node routines: found 117 nodes, limit used is 5
+  linear system matrix = precond matrix:
+  Mat Object: 1 MPI processes
+    type: seqaij
+    rows=402, cols=402
+    total: nonzeros=5388, allocated nonzeros=24120
+    total number of mallocs used during MatSetValues calls=0
+      using I-node routines: found 117 nodes, limit used is 5
+  Residual norms for nrs_ solve.
+  0 KSP Residual norm 1.930825682370e-03 
+  1 KSP Residual norm 1.002220507218e-03 
+  2 KSP Residual norm 7.006017076490e-04 
+  3 KSP Residual norm 6.235679067309e-04 
+  4 KSP Residual norm 5.421930732248e-04 
+  5 KSP Residual norm 5.001554382144e-04 
+  6 KSP Residual norm 4.233274495789e-04 
+  7 KSP Residual norm 3.015199398115e-04 
+  8 KSP Residual norm 2.143540723958e-04 
+  9 KSP Residual norm 1.481184853603e-04 
+ 10 KSP Residual norm 1.071399195047e-04 
+ 11 KSP Residual norm 7.757322233353e-05 
+ 12 KSP Residual norm 5.888345278997e-05 
+ 13 KSP Residual norm 4.184565117541e-05 
+ 14 KSP Residual norm 1.778292028826e-05 
+ 15 KSP Residual norm 8.627754697933e-06 
+ 16 KSP Residual norm 5.315590890451e-06 
+ 17 KSP Residual norm 3.072146716716e-06 
+ 18 KSP Residual norm 1.835399678783e-06 
+ 19 KSP Residual norm 8.973564553960e-07 
+ 20 KSP Residual norm 4.146448743248e-07 
+ 21 KSP Residual norm 2.112269433715e-07 
+ 22 KSP Residual norm 1.139292375949e-07 
+ 23 KSP Residual norm 3.745828479415e-08 
+ 24 KSP Residual norm 1.317349960967e-08 
+ 25 KSP Residual norm 5.657078514023e-09 
+KSP Object: (nrs_) 1 MPI processes
+  type: gmres
+    restart=30, using Classical (unmodified) Gram-Schmidt Orthogonalization with no iterative refinement
+    happy breakdown tolerance 1e-30
+  maximum iterations=50, nonzero initial guess
+  tolerances:  relative=1e-12, absolute=1e-08, divergence=10000.
+  left preconditioning
+  using PRECONDITIONED norm type for convergence test
+PC Object: (nrs_) 1 MPI processes
+  type: ilu
+    out-of-place factorization
+    0 levels of fill
+    tolerance for zero pivot 2.22045e-14
+    matrix ordering: natural
+    factor fill ratio given 1., needed 1.
+      Factored matrix follows:
+        Mat Object: 1 MPI processes
+          type: seqaij
+          rows=402, cols=402
+          package used to perform factorization: petsc
+          total: nonzeros=5388, allocated nonzeros=5388
+            using I-node routines: found 117 nodes, limit used is 5
+  linear system matrix = precond matrix:
+  Mat Object: 1 MPI processes
+    type: seqaij
+    rows=402, cols=402
+    total: nonzeros=5388, allocated nonzeros=24120
+    total number of mallocs used during MatSetValues calls=0
+      using I-node routines: found 117 nodes, limit used is 5
+  Residual norms for nrs_ solve.
+  0 KSP Residual norm 3.168655751726e-06 
+  1 KSP Residual norm 1.753710976410e-06 
+  2 KSP Residual norm 1.302084525755e-06 
+  3 KSP Residual norm 1.145607282230e-06 
+  4 KSP Residual norm 9.538993773554e-07 
+  5 KSP Residual norm 8.788133081313e-07 
+  6 KSP Residual norm 7.753675618017e-07 
+  7 KSP Residual norm 5.813401302409e-07 
+  8 KSP Residual norm 4.561489194262e-07 
+  9 KSP Residual norm 3.170542547191e-07 
+ 10 KSP Residual norm 2.266865204427e-07 
+ 11 KSP Residual norm 1.702389119486e-07 
+ 12 KSP Residual norm 1.373299530820e-07 
+ 13 KSP Residual norm 1.005406050113e-07 
+ 14 KSP Residual norm 5.218897249919e-08 
+ 15 KSP Residual norm 2.198407380921e-08 
+ 16 KSP Residual norm 1.425075125179e-08 
+ 17 KSP Residual norm 6.953289978108e-09 
+KSP Object: (nrs_) 1 MPI processes
+  type: gmres
+    restart=30, using Classical (unmodified) Gram-Schmidt Orthogonalization with no iterative refinement
+    happy breakdown tolerance 1e-30
+  maximum iterations=50, nonzero initial guess
+  tolerances:  relative=1e-12, absolute=1e-08, divergence=10000.
+  left preconditioning
+  using PRECONDITIONED norm type for convergence test
+PC Object: (nrs_) 1 MPI processes
+  type: ilu
+    out-of-place factorization
+    0 levels of fill
+    tolerance for zero pivot 2.22045e-14
+    matrix ordering: natural
+    factor fill ratio given 1., needed 1.
+      Factored matrix follows:
+        Mat Object: 1 MPI processes
+          type: seqaij
+          rows=402, cols=402
+          package used to perform factorization: petsc
+          total: nonzeros=5388, allocated nonzeros=5388
+            using I-node routines: found 117 nodes, limit used is 5
+  linear system matrix = precond matrix:
+  Mat Object: 1 MPI processes
+    type: seqaij
+    rows=402, cols=402
+    total: nonzeros=5388, allocated nonzeros=24120
+    total number of mallocs used during MatSetValues calls=0
+      using I-node routines: found 117 nodes, limit used is 5
+  Residual norms for nrs_ solve.
+  0 KSP Residual norm 6.953210165081e-09 
+KSP Object: (nrs_) 1 MPI processes
+  type: gmres
+    restart=30, using Classical (unmodified) Gram-Schmidt Orthogonalization with no iterative refinement
+    happy breakdown tolerance 1e-30
+  maximum iterations=50, nonzero initial guess
+  tolerances:  relative=1e-12, absolute=1e-08, divergence=10000.
+  left preconditioning
+  using PRECONDITIONED norm type for convergence test
+PC Object: (nrs_) 1 MPI processes
+  type: ilu
+    out-of-place factorization
+    0 levels of fill
+    tolerance for zero pivot 2.22045e-14
+    matrix ordering: natural
+    factor fill ratio given 1., needed 1.
+      Factored matrix follows:
+        Mat Object: 1 MPI processes
+          type: seqaij
+          rows=402, cols=402
+          package used to perform factorization: petsc
+          total: nonzeros=5388, allocated nonzeros=5388
+            using I-node routines: found 117 nodes, limit used is 5
+  linear system matrix = precond matrix:
+  Mat Object: 1 MPI processes
+    type: seqaij
+    rows=402, cols=402
+    total: nonzeros=5388, allocated nonzeros=24120
+    total number of mallocs used during MatSetValues calls=0
+      using I-node routines: found 117 nodes, limit used is 5
+[2026-03-13 17:43:22.629] [console] [debug] gridpack[1]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:22.629] [console] [debug] gridpack[1]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:22.629] [console] [debug] gridpack[1]::setting value for gridpack/Vc size 24
+[Init] t=1 S_total_pu=(1.02309,0.177465) V_bus_pu=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:22.974] [console] [debug] gridpack (131072)[1]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 2 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:22.974] [console] [debug] gridpack (131072)[1]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 2 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:22.974] [console] [debug] gridpack (131072)[1]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 2 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:22.974] [console] [debug] gridpack (131072)[2]::Granted Time=2
+[2026-03-13 17:43:22.974] [console] [debug] gridpack[2]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:22.974] [console] [debug] gridpack[2]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:22.974] [console] [debug] gridpack[2]::setting value for gridpack/Vc size 24
+[Time 2] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:22.999] [console] [debug] gridpack (131072)[2]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 3 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:22.999] [console] [debug] gridpack (131072)[2]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 3 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:22.999] [console] [debug] gridpack (131072)[2]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 3 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:22.999] [console] [debug] gridpack (131072)[3]::Granted Time=3
+[2026-03-13 17:43:22.999] [console] [debug] gridpack[3]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:22.999] [console] [debug] gridpack[3]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:22.999] [console] [debug] gridpack[3]::setting value for gridpack/Vc size 24
+[Time 3] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.025] [console] [debug] gridpack (131072)[3]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 4 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.025] [console] [debug] gridpack (131072)[3]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 4 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.025] [console] [debug] gridpack (131072)[3]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 4 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.025] [console] [debug] gridpack (131072)[4]::Granted Time=4
+[2026-03-13 17:43:23.025] [console] [debug] gridpack[4]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.025] [console] [debug] gridpack[4]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.025] [console] [debug] gridpack[4]::setting value for gridpack/Vc size 24
+[Time 4] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.050] [console] [debug] gridpack (131072)[4]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 5 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.050] [console] [debug] gridpack (131072)[4]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 5 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.050] [console] [debug] gridpack (131072)[4]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 5 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.050] [console] [debug] gridpack (131072)[5]::Granted Time=5
+[2026-03-13 17:43:23.050] [console] [debug] gridpack[5]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.050] [console] [debug] gridpack[5]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.050] [console] [debug] gridpack[5]::setting value for gridpack/Vc size 24
+[Time 5] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.075] [console] [debug] gridpack (131072)[5]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 6 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.075] [console] [debug] gridpack (131072)[5]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 6 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.075] [console] [debug] gridpack (131072)[5]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 6 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.075] [console] [debug] gridpack (131072)[6]::Granted Time=6
+[2026-03-13 17:43:23.075] [console] [debug] gridpack[6]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.075] [console] [debug] gridpack[6]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.075] [console] [debug] gridpack[6]::setting value for gridpack/Vc size 24
+[Time 6] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.100] [console] [debug] gridpack (131072)[6]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 7 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.100] [console] [debug] gridpack (131072)[6]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 7 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.100] [console] [debug] gridpack (131072)[6]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 7 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.100] [console] [debug] gridpack (131072)[7]::Granted Time=7
+[2026-03-13 17:43:23.100] [console] [debug] gridpack[7]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.100] [console] [debug] gridpack[7]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.100] [console] [debug] gridpack[7]::setting value for gridpack/Vc size 24
+[Time 7] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.126] [console] [debug] gridpack (131072)[7]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 8 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.126] [console] [debug] gridpack (131072)[7]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 8 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.126] [console] [debug] gridpack (131072)[7]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 8 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.126] [console] [debug] gridpack (131072)[8]::Granted Time=8
+[2026-03-13 17:43:23.126] [console] [debug] gridpack[8]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.126] [console] [debug] gridpack[8]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.126] [console] [debug] gridpack[8]::setting value for gridpack/Vc size 24
+[Time 8] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.151] [console] [debug] gridpack (131072)[8]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 9 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.151] [console] [debug] gridpack (131072)[8]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 9 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.151] [console] [debug] gridpack (131072)[8]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 9 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.151] [console] [debug] gridpack (131072)[9]::Granted Time=9
+[2026-03-13 17:43:23.151] [console] [debug] gridpack[9]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.151] [console] [debug] gridpack[9]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.151] [console] [debug] gridpack[9]::setting value for gridpack/Vc size 24
+[Time 9] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.201] [console] [debug] gridpack (131072)[9]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 10 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.201] [console] [debug] gridpack (131072)[9]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 10 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.201] [console] [debug] gridpack (131072)[9]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 10 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.201] [console] [debug] gridpack (131072)[10]::Granted Time=10
+[2026-03-13 17:43:23.201] [console] [debug] gridpack[10]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.201] [console] [debug] gridpack[10]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.201] [console] [debug] gridpack[10]::setting value for gridpack/Vc size 24
+[Time 10] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.227] [console] [debug] gridpack (131072)[10]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 11 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.227] [console] [debug] gridpack (131072)[10]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 11 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.227] [console] [debug] gridpack (131072)[10]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 11 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.227] [console] [debug] gridpack (131072)[11]::Granted Time=11
+[2026-03-13 17:43:23.227] [console] [debug] gridpack[11]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.227] [console] [debug] gridpack[11]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.227] [console] [debug] gridpack[11]::setting value for gridpack/Vc size 24
+[Time 11] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.253] [console] [debug] gridpack (131072)[11]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 12 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.253] [console] [debug] gridpack (131072)[11]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 12 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.253] [console] [debug] gridpack (131072)[11]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 12 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.253] [console] [debug] gridpack (131072)[12]::Granted Time=12
+[2026-03-13 17:43:23.253] [console] [debug] gridpack[12]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.253] [console] [debug] gridpack[12]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.253] [console] [debug] gridpack[12]::setting value for gridpack/Vc size 24
+[Time 12] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.278] [console] [debug] gridpack (131072)[12]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 13 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.278] [console] [debug] gridpack (131072)[12]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 13 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.278] [console] [debug] gridpack (131072)[12]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 13 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.278] [console] [debug] gridpack (131072)[13]::Granted Time=13
+[2026-03-13 17:43:23.278] [console] [debug] gridpack[13]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.278] [console] [debug] gridpack[13]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.278] [console] [debug] gridpack[13]::setting value for gridpack/Vc size 24
+[Time 13] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.304] [console] [debug] gridpack (131072)[13]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 14 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.304] [console] [debug] gridpack (131072)[13]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 14 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.304] [console] [debug] gridpack (131072)[13]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 14 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.304] [console] [debug] gridpack (131072)[14]::Granted Time=14
+[2026-03-13 17:43:23.304] [console] [debug] gridpack[14]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.304] [console] [debug] gridpack[14]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.304] [console] [debug] gridpack[14]::setting value for gridpack/Vc size 24
+[Time 14] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.329] [console] [debug] gridpack (131072)[14]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 15 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.329] [console] [debug] gridpack (131072)[14]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 15 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.329] [console] [debug] gridpack (131072)[14]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 15 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.329] [console] [debug] gridpack (131072)[15]::Granted Time=15
+[2026-03-13 17:43:23.329] [console] [debug] gridpack[15]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.329] [console] [debug] gridpack[15]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.329] [console] [debug] gridpack[15]::setting value for gridpack/Vc size 24
+[Time 15] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.354] [console] [debug] gridpack (131072)[15]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 16 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.354] [console] [debug] gridpack (131072)[15]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 16 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.354] [console] [debug] gridpack (131072)[15]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 16 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.354] [console] [debug] gridpack (131072)[16]::Granted Time=16
+[2026-03-13 17:43:23.354] [console] [debug] gridpack[16]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.354] [console] [debug] gridpack[16]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.354] [console] [debug] gridpack[16]::setting value for gridpack/Vc size 24
+[Time 16] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.380] [console] [debug] gridpack (131072)[16]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 17 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.380] [console] [debug] gridpack (131072)[16]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 17 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.380] [console] [debug] gridpack (131072)[16]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 17 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.380] [console] [debug] gridpack (131072)[17]::Granted Time=17
+[2026-03-13 17:43:23.380] [console] [debug] gridpack[17]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.380] [console] [debug] gridpack[17]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.380] [console] [debug] gridpack[17]::setting value for gridpack/Vc size 24
+[Time 17] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.404] [console] [debug] gridpack (131072)[17]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 18 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.404] [console] [debug] gridpack (131072)[17]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 18 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.404] [console] [debug] gridpack (131072)[17]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 18 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.404] [console] [debug] gridpack (131072)[18]::Granted Time=18
+[2026-03-13 17:43:23.404] [console] [debug] gridpack[18]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.404] [console] [debug] gridpack[18]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.404] [console] [debug] gridpack[18]::setting value for gridpack/Vc size 24
+[Time 18] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.428] [console] [debug] gridpack (131072)[18]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 19 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.428] [console] [debug] gridpack (131072)[18]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 19 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.428] [console] [debug] gridpack (131072)[18]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 19 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.428] [console] [debug] gridpack (131072)[19]::Granted Time=19
+[2026-03-13 17:43:23.428] [console] [debug] gridpack[19]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.428] [console] [debug] gridpack[19]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.428] [console] [debug] gridpack[19]::setting value for gridpack/Vc size 24
+[Time 19] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.499] [console] [debug] gridpack (131072)[19]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 20 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.499] [console] [debug] gridpack (131072)[19]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 20 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.499] [console] [debug] gridpack (131072)[19]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 20 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.499] [console] [debug] gridpack (131072)[20]::Granted Time=20
+[2026-03-13 17:43:23.499] [console] [debug] gridpack[20]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.499] [console] [debug] gridpack[20]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.499] [console] [debug] gridpack[20]::setting value for gridpack/Vc size 24
+[Time 20] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.524] [console] [debug] gridpack (131072)[20]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 21 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.524] [console] [debug] gridpack (131072)[20]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 21 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.524] [console] [debug] gridpack (131072)[20]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 21 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.524] [console] [debug] gridpack (131072)[21]::Granted Time=21
+[2026-03-13 17:43:23.524] [console] [debug] gridpack[21]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.524] [console] [debug] gridpack[21]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.524] [console] [debug] gridpack[21]::setting value for gridpack/Vc size 24
+[Time 21] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.547] [console] [debug] gridpack (131072)[21]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 22 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.547] [console] [debug] gridpack (131072)[21]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 22 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.547] [console] [debug] gridpack (131072)[21]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 22 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.547] [console] [debug] gridpack (131072)[22]::Granted Time=22
+[2026-03-13 17:43:23.547] [console] [debug] gridpack[22]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.547] [console] [debug] gridpack[22]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.547] [console] [debug] gridpack[22]::setting value for gridpack/Vc size 24
+[Time 22] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.571] [console] [debug] gridpack (131072)[22]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 23 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.571] [console] [debug] gridpack (131072)[22]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 23 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.571] [console] [debug] gridpack (131072)[22]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 23 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.571] [console] [debug] gridpack (131072)[23]::Granted Time=23
+[2026-03-13 17:43:23.571] [console] [debug] gridpack[23]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.571] [console] [debug] gridpack[23]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.571] [console] [debug] gridpack[23]::setting value for gridpack/Vc size 24
+[Time 23] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.594] [console] [debug] gridpack (131072)[23]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 24 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.594] [console] [debug] gridpack (131072)[23]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 24 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.594] [console] [debug] gridpack (131072)[23]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 24 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.594] [console] [debug] gridpack (131072)[24]::Granted Time=24
+[2026-03-13 17:43:23.594] [console] [debug] gridpack[24]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.594] [console] [debug] gridpack[24]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.594] [console] [debug] gridpack[24]::setting value for gridpack/Vc size 24
+[Time 24] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.619] [console] [debug] gridpack (131072)[24]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 25 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.619] [console] [debug] gridpack (131072)[24]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 25 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.619] [console] [debug] gridpack (131072)[24]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 25 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.619] [console] [debug] gridpack (131072)[25]::Granted Time=25
+[2026-03-13 17:43:23.619] [console] [debug] gridpack[25]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.619] [console] [debug] gridpack[25]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.619] [console] [debug] gridpack[25]::setting value for gridpack/Vc size 24
+[Time 25] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.643] [console] [debug] gridpack (131072)[25]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 26 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.643] [console] [debug] gridpack (131072)[25]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 26 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.643] [console] [debug] gridpack (131072)[25]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 26 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.643] [console] [debug] gridpack (131072)[26]::Granted Time=26
+[2026-03-13 17:43:23.643] [console] [debug] gridpack[26]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.643] [console] [debug] gridpack[26]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.643] [console] [debug] gridpack[26]::setting value for gridpack/Vc size 24
+[Time 26] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.667] [console] [debug] gridpack (131072)[26]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 27 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.667] [console] [debug] gridpack (131072)[26]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 27 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.667] [console] [debug] gridpack (131072)[26]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 27 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.667] [console] [debug] gridpack (131072)[27]::Granted Time=27
+[2026-03-13 17:43:23.667] [console] [debug] gridpack[27]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.667] [console] [debug] gridpack[27]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.667] [console] [debug] gridpack[27]::setting value for gridpack/Vc size 24
+[Time 27] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.692] [console] [debug] gridpack (131072)[27]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 28 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.692] [console] [debug] gridpack (131072)[27]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 28 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.692] [console] [debug] gridpack (131072)[27]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 28 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.692] [console] [debug] gridpack (131072)[28]::Granted Time=28
+[2026-03-13 17:43:23.692] [console] [debug] gridpack[28]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.692] [console] [debug] gridpack[28]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.692] [console] [debug] gridpack[28]::setting value for gridpack/Vc size 24
+[Time 28] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.717] [console] [debug] gridpack (131072)[28]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 29 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.717] [console] [debug] gridpack (131072)[28]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 29 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.717] [console] [debug] gridpack (131072)[28]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 29 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.717] [console] [debug] gridpack (131072)[29]::Granted Time=29
+[2026-03-13 17:43:23.717] [console] [debug] gridpack[29]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.717] [console] [debug] gridpack[29]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.717] [console] [debug] gridpack[29]::setting value for gridpack/Vc size 24
+[Time 29] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.787] [console] [debug] gridpack (131072)[29]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 30 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.787] [console] [debug] gridpack (131072)[29]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 30 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.787] [console] [debug] gridpack (131072)[29]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 30 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.787] [console] [debug] gridpack (131072)[30]::Granted Time=30
+[2026-03-13 17:43:23.787] [console] [debug] gridpack[30]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.787] [console] [debug] gridpack[30]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.787] [console] [debug] gridpack[30]::setting value for gridpack/Vc size 24
+[Time 30] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.811] [console] [debug] gridpack (131072)[30]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 31 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.811] [console] [debug] gridpack (131072)[30]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 31 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.811] [console] [debug] gridpack (131072)[30]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 31 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.811] [console] [debug] gridpack (131072)[31]::Granted Time=31
+[2026-03-13 17:43:23.811] [console] [debug] gridpack[31]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.811] [console] [debug] gridpack[31]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.811] [console] [debug] gridpack[31]::setting value for gridpack/Vc size 24
+[Time 31] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.836] [console] [debug] gridpack (131072)[31]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 32 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.836] [console] [debug] gridpack (131072)[31]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 32 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.836] [console] [debug] gridpack (131072)[31]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 32 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.836] [console] [debug] gridpack (131072)[32]::Granted Time=32
+[2026-03-13 17:43:23.836] [console] [debug] gridpack[32]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.836] [console] [debug] gridpack[32]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.836] [console] [debug] gridpack[32]::setting value for gridpack/Vc size 24
+[Time 32] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.860] [console] [debug] gridpack (131072)[32]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 33 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.860] [console] [debug] gridpack (131072)[32]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 33 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.860] [console] [debug] gridpack (131072)[32]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 33 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.860] [console] [debug] gridpack (131072)[33]::Granted Time=33
+[2026-03-13 17:43:23.860] [console] [debug] gridpack[33]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.860] [console] [debug] gridpack[33]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.860] [console] [debug] gridpack[33]::setting value for gridpack/Vc size 24
+[Time 33] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.887] [console] [debug] gridpack (131072)[33]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 34 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.887] [console] [debug] gridpack (131072)[33]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 34 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.887] [console] [debug] gridpack (131072)[33]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 34 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.887] [console] [debug] gridpack (131072)[34]::Granted Time=34
+[2026-03-13 17:43:23.887] [console] [debug] gridpack[34]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.887] [console] [debug] gridpack[34]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.887] [console] [debug] gridpack[34]::setting value for gridpack/Vc size 24
+[Time 34] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.911] [console] [debug] gridpack (131072)[34]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 35 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.911] [console] [debug] gridpack (131072)[34]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 35 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.911] [console] [debug] gridpack (131072)[34]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 35 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.911] [console] [debug] gridpack (131072)[35]::Granted Time=35
+[2026-03-13 17:43:23.911] [console] [debug] gridpack[35]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.911] [console] [debug] gridpack[35]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.911] [console] [debug] gridpack[35]::setting value for gridpack/Vc size 24
+[Time 35] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.935] [console] [debug] gridpack (131072)[35]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 36 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.935] [console] [debug] gridpack (131072)[35]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 36 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.935] [console] [debug] gridpack (131072)[35]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 36 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.935] [console] [debug] gridpack (131072)[36]::Granted Time=36
+[2026-03-13 17:43:23.935] [console] [debug] gridpack[36]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.935] [console] [debug] gridpack[36]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.935] [console] [debug] gridpack[36]::setting value for gridpack/Vc size 24
+[Time 36] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.960] [console] [debug] gridpack (131072)[36]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 37 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.960] [console] [debug] gridpack (131072)[36]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 37 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.960] [console] [debug] gridpack (131072)[36]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 37 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.960] [console] [debug] gridpack (131072)[37]::Granted Time=37
+[2026-03-13 17:43:23.960] [console] [debug] gridpack[37]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.960] [console] [debug] gridpack[37]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.960] [console] [debug] gridpack[37]::setting value for gridpack/Vc size 24
+[Time 37] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:23.983] [console] [debug] gridpack (131072)[37]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 38 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:23.983] [console] [debug] gridpack (131072)[37]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 38 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:23.983] [console] [debug] gridpack (131072)[37]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 38 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:23.983] [console] [debug] gridpack (131072)[38]::Granted Time=38
+[2026-03-13 17:43:23.983] [console] [debug] gridpack[38]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:23.983] [console] [debug] gridpack[38]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:23.983] [console] [debug] gridpack[38]::setting value for gridpack/Vc size 24
+[Time 38] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.006] [console] [debug] gridpack (131072)[38]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 39 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.006] [console] [debug] gridpack (131072)[38]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 39 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.006] [console] [debug] gridpack (131072)[38]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 39 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.006] [console] [debug] gridpack (131072)[39]::Granted Time=39
+[2026-03-13 17:43:24.006] [console] [debug] gridpack[39]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.006] [console] [debug] gridpack[39]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.006] [console] [debug] gridpack[39]::setting value for gridpack/Vc size 24
+[Time 39] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.072] [console] [debug] gridpack (131072)[39]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 40 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.072] [console] [debug] gridpack (131072)[39]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 40 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.072] [console] [debug] gridpack (131072)[39]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 40 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.072] [console] [debug] gridpack (131072)[40]::Granted Time=40
+[2026-03-13 17:43:24.072] [console] [debug] gridpack[40]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.072] [console] [debug] gridpack[40]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.072] [console] [debug] gridpack[40]::setting value for gridpack/Vc size 24
+[Time 40] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.098] [console] [debug] gridpack (131072)[40]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 41 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.098] [console] [debug] gridpack (131072)[40]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 41 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.098] [console] [debug] gridpack (131072)[40]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 41 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.098] [console] [debug] gridpack (131072)[41]::Granted Time=41
+[2026-03-13 17:43:24.098] [console] [debug] gridpack[41]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.098] [console] [debug] gridpack[41]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.098] [console] [debug] gridpack[41]::setting value for gridpack/Vc size 24
+[Time 41] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.127] [console] [debug] gridpack (131072)[41]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 42 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.127] [console] [debug] gridpack (131072)[41]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 42 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.127] [console] [debug] gridpack (131072)[41]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 42 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.127] [console] [debug] gridpack (131072)[42]::Granted Time=42
+[2026-03-13 17:43:24.127] [console] [debug] gridpack[42]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.127] [console] [debug] gridpack[42]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.127] [console] [debug] gridpack[42]::setting value for gridpack/Vc size 24
+[Time 42] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.154] [console] [debug] gridpack (131072)[42]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 43 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.154] [console] [debug] gridpack (131072)[42]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 43 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.154] [console] [debug] gridpack (131072)[42]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 43 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.154] [console] [debug] gridpack (131072)[43]::Granted Time=43
+[2026-03-13 17:43:24.154] [console] [debug] gridpack[43]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.154] [console] [debug] gridpack[43]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.154] [console] [debug] gridpack[43]::setting value for gridpack/Vc size 24
+[Time 43] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.181] [console] [debug] gridpack (131072)[43]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 44 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.181] [console] [debug] gridpack (131072)[43]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 44 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.181] [console] [debug] gridpack (131072)[43]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 44 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.181] [console] [debug] gridpack (131072)[44]::Granted Time=44
+[2026-03-13 17:43:24.182] [console] [debug] gridpack[44]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.182] [console] [debug] gridpack[44]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.182] [console] [debug] gridpack[44]::setting value for gridpack/Vc size 24
+[Time 44] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.208] [console] [debug] gridpack (131072)[44]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 45 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.208] [console] [debug] gridpack (131072)[44]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 45 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.208] [console] [debug] gridpack (131072)[44]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 45 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.209] [console] [debug] gridpack (131072)[45]::Granted Time=45
+[2026-03-13 17:43:24.209] [console] [debug] gridpack[45]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.209] [console] [debug] gridpack[45]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.209] [console] [debug] gridpack[45]::setting value for gridpack/Vc size 24
+[Time 45] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.233] [console] [debug] gridpack (131072)[45]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 46 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.233] [console] [debug] gridpack (131072)[45]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 46 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.233] [console] [debug] gridpack (131072)[45]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 46 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.233] [console] [debug] gridpack (131072)[46]::Granted Time=46
+[2026-03-13 17:43:24.233] [console] [debug] gridpack[46]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.233] [console] [debug] gridpack[46]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.233] [console] [debug] gridpack[46]::setting value for gridpack/Vc size 24
+[Time 46] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.256] [console] [debug] gridpack (131072)[46]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 47 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.257] [console] [debug] gridpack (131072)[46]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 47 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.257] [console] [debug] gridpack (131072)[46]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 47 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.257] [console] [debug] gridpack (131072)[47]::Granted Time=47
+[2026-03-13 17:43:24.257] [console] [debug] gridpack[47]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.257] [console] [debug] gridpack[47]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.257] [console] [debug] gridpack[47]::setting value for gridpack/Vc size 24
+[Time 47] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.281] [console] [debug] gridpack (131072)[47]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 48 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.281] [console] [debug] gridpack (131072)[47]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 48 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.281] [console] [debug] gridpack (131072)[47]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 48 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.281] [console] [debug] gridpack (131072)[48]::Granted Time=48
+[2026-03-13 17:43:24.281] [console] [debug] gridpack[48]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.281] [console] [debug] gridpack[48]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.281] [console] [debug] gridpack[48]::setting value for gridpack/Vc size 24
+[Time 48] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.307] [console] [debug] gridpack (131072)[48]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 49 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.307] [console] [debug] gridpack (131072)[48]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 49 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.307] [console] [debug] gridpack (131072)[48]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 49 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.307] [console] [debug] gridpack (131072)[49]::Granted Time=49
+[2026-03-13 17:43:24.307] [console] [debug] gridpack[49]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.307] [console] [debug] gridpack[49]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.307] [console] [debug] gridpack[49]::setting value for gridpack/Vc size 24
+[Time 49] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.333] [console] [debug] gridpack (131072)[49]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 50 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.333] [console] [debug] gridpack (131072)[49]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 50 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.333] [console] [debug] gridpack (131072)[49]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 50 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.333] [console] [debug] gridpack (131072)[50]::Granted Time=50
+[2026-03-13 17:43:24.333] [console] [debug] gridpack[50]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.333] [console] [debug] gridpack[50]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.333] [console] [debug] gridpack[50]::setting value for gridpack/Vc size 24
+[Time 50] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.357] [console] [debug] gridpack (131072)[50]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 51 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.357] [console] [debug] gridpack (131072)[50]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 51 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.357] [console] [debug] gridpack (131072)[50]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 51 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.357] [console] [debug] gridpack (131072)[51]::Granted Time=51
+[2026-03-13 17:43:24.357] [console] [debug] gridpack[51]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.357] [console] [debug] gridpack[51]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.357] [console] [debug] gridpack[51]::setting value for gridpack/Vc size 24
+[Time 51] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.381] [console] [debug] gridpack (131072)[51]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 52 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.381] [console] [debug] gridpack (131072)[51]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 52 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.381] [console] [debug] gridpack (131072)[51]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 52 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.381] [console] [debug] gridpack (131072)[52]::Granted Time=52
+[2026-03-13 17:43:24.381] [console] [debug] gridpack[52]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.381] [console] [debug] gridpack[52]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.381] [console] [debug] gridpack[52]::setting value for gridpack/Vc size 24
+[Time 52] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.408] [console] [debug] gridpack (131072)[52]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 53 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.408] [console] [debug] gridpack (131072)[52]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 53 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.408] [console] [debug] gridpack (131072)[52]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 53 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.408] [console] [debug] gridpack (131072)[53]::Granted Time=53
+[2026-03-13 17:43:24.408] [console] [debug] gridpack[53]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.408] [console] [debug] gridpack[53]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.408] [console] [debug] gridpack[53]::setting value for gridpack/Vc size 24
+[Time 53] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.435] [console] [debug] gridpack (131072)[53]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 54 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.435] [console] [debug] gridpack (131072)[53]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 54 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.435] [console] [debug] gridpack (131072)[53]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 54 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.435] [console] [debug] gridpack (131072)[54]::Granted Time=54
+[2026-03-13 17:43:24.435] [console] [debug] gridpack[54]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.435] [console] [debug] gridpack[54]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.435] [console] [debug] gridpack[54]::setting value for gridpack/Vc size 24
+[Time 54] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.461] [console] [debug] gridpack (131072)[54]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 55 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.461] [console] [debug] gridpack (131072)[54]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 55 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.461] [console] [debug] gridpack (131072)[54]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 55 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.461] [console] [debug] gridpack (131072)[55]::Granted Time=55
+[2026-03-13 17:43:24.461] [console] [debug] gridpack[55]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.461] [console] [debug] gridpack[55]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.461] [console] [debug] gridpack[55]::setting value for gridpack/Vc size 24
+[Time 55] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.486] [console] [debug] gridpack (131072)[55]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 56 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.486] [console] [debug] gridpack (131072)[55]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 56 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.486] [console] [debug] gridpack (131072)[55]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 56 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.486] [console] [debug] gridpack (131072)[56]::Granted Time=56
+[2026-03-13 17:43:24.486] [console] [debug] gridpack[56]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.486] [console] [debug] gridpack[56]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.486] [console] [debug] gridpack[56]::setting value for gridpack/Vc size 24
+[Time 56] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.511] [console] [debug] gridpack (131072)[56]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 57 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.511] [console] [debug] gridpack (131072)[56]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 57 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.511] [console] [debug] gridpack (131072)[56]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 57 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.511] [console] [debug] gridpack (131072)[57]::Granted Time=57
+[2026-03-13 17:43:24.511] [console] [debug] gridpack[57]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.511] [console] [debug] gridpack[57]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.511] [console] [debug] gridpack[57]::setting value for gridpack/Vc size 24
+[Time 57] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.538] [console] [debug] gridpack (131072)[57]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 58 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.538] [console] [debug] gridpack (131072)[57]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 58 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.538] [console] [debug] gridpack (131072)[57]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 58 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.538] [console] [debug] gridpack (131072)[58]::Granted Time=58
+[2026-03-13 17:43:24.538] [console] [debug] gridpack[58]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.538] [console] [debug] gridpack[58]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.538] [console] [debug] gridpack[58]::setting value for gridpack/Vc size 24
+[Time 58] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.564] [console] [debug] gridpack (131072)[58]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 59 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.564] [console] [debug] gridpack (131072)[58]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 59 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.564] [console] [debug] gridpack (131072)[58]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 59 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.564] [console] [debug] gridpack (131072)[59]::Granted Time=59
+[2026-03-13 17:43:24.564] [console] [debug] gridpack[59]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.564] [console] [debug] gridpack[59]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.564] [console] [debug] gridpack[59]::setting value for gridpack/Vc size 24
+[Time 59] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.589] [console] [debug] gridpack (131072)[59]::receive PUBLICATION pub:From (131073) handle(3) size 0 at 60 to 131072 from gld_hlc_conn/Sa
+[2026-03-13 17:43:24.589] [console] [debug] gridpack (131072)[59]::receive PUBLICATION pub:From (131073) handle(4) size 0 at 60 to 131072 from gld_hlc_conn/Sb
+[2026-03-13 17:43:24.589] [console] [debug] gridpack (131072)[59]::receive PUBLICATION pub:From (131073) handle(5) size 0 at 60 to 131072 from gld_hlc_conn/Sc
+[2026-03-13 17:43:24.589] [console] [debug] gridpack (131072)[60]::Granted Time=60
+[2026-03-13 17:43:24.589] [console] [debug] gridpack[60]::setting value for gridpack/Va size 24
+[2026-03-13 17:43:24.589] [console] [debug] gridpack[60]::setting value for gridpack/Vb size 24
+[2026-03-13 17:43:24.589] [console] [debug] gridpack[60]::setting value for gridpack/Vc size 24
+[Time 60] S_total_pu=(1.02309,0.177465) V_bus=(0.953648,0.0136769) |V|=0.953746
+[2026-03-13 17:43:24.590] [console] [debug] gridpack (131072)[60]::Terminating
+[2026-03-13 17:43:24.590] [console] [debug] gridpack (131072)[60]::Granted Time=60
+Aggregated GridPACK federate finalized at t=60

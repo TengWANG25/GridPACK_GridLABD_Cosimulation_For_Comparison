@@ -21,28 +21,29 @@ def read_csv_rows(path: Path) -> list[dict[str, float]]:
 
 def plot_time_series(rows: list[dict[str, float]], out_path: Path) -> None:
     time_s = [row["time_s"] for row in rows]
+    time = [t / 3600 for t in time_s]  # convert to hours
     p_total = [row["S_total_real_pu"] for row in rows]
     q_total = [row["S_total_imag_pu"] for row in rows]
     v_bus2 = [row["bus2_V_mag_pu"] for row in rows]
 
     fig, axes = plt.subplots(2, 1, figsize=(10, 7), sharex=True)
 
-    axes[0].plot(time_s, p_total, label="P_total (pu)", linewidth=2)
-    axes[0].plot(time_s, q_total, label="Q_total (pu)", linewidth=2)
-    axes[0].set_ylabel("Load (pu)")
+    axes[0].plot(time, p_total, label="P_total (pu)", linewidth=2)
+    axes[0].plot(time, q_total, label="Q_total (pu)", linewidth=2)
+    axes[0].set_ylabel("Total Load (pu)")
     axes[0].set_title("Aggregated feeder load")
     axes[0].grid(True)
     axes[0].legend()
 
-    axes[1].plot(time_s, v_bus2, color="tab:green", label="Bus 2 |V|", linewidth=2)
-    axes[1].axhline(v_bus2[0], color="tab:gray", linestyle="--", linewidth=1, label="Initial |V|")
-    axes[1].set_xlabel("Time (s)")
-    axes[1].set_ylabel("Voltage (pu)")
+    axes[1].plot(time, v_bus2, color="tab:green", label="Bus 2 |V|", linewidth=2)
+    # axes[1].axhline(v_bus2[0], color="tab:gray", linestyle="--", linewidth=1, label="Initial |V|")
+    axes[1].set_xlabel("Time (hours)")
+    axes[1].set_ylabel("Bus 2 |V| (pu)")
     axes[1].set_title("Transmission bus 2 voltage")
     axes[1].grid(True)
     axes[1].legend()
 
-    fig.suptitle("Aggregated Co-simulation Time Series")
+    fig.suptitle("GridPACK-GridLABD Co-simulation: Load and Voltage vs Time", fontsize=14)
     fig.tight_layout()
     fig.savefig(out_path, dpi=200)
     plt.close(fig)

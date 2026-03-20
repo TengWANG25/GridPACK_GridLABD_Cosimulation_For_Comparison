@@ -1,0 +1,3 @@
+time_s,S_total_real_pu,S_total_imag_pu,base_load_P_MW,base_load_Q_MVAr,applied_load_P_MW,applied_load_Q_MVAr,bus2_V_real_pu,bus2_V_imag_pu,bus2_V_mag_pu,bus2_V_ang_deg
+0,1.02308,0.177464,20,9,122.308,26.7464,0.944855,-0.0304413,0.945345,-1.84531
+1,1.02308,0.177464,20,9,122.308,26.7464,0.944855,-0.0304413,0.945345,-1.84531

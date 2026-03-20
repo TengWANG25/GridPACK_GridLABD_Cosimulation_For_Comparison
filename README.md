@@ -39,7 +39,10 @@ python plot_gpk_118.py --in gpk_118.csv --out_dir plots
 - The feeder power is the summed power
 - GridPACK solves the 118-bus case once per time step.
 - The solved positive sequence bus voltage is republished to GridLAB-D as a balanced three phase voltage.
-- Keep the unit dimension consistency while exchanging the date
-- Form the iterative loop for convergence during the outer iteration
+- Keep the unit dimension consistency while exchanging the date. 
+- Relocate the bus target. After partioning, relocate to bus number 2 to secure the right bus number.
+- Form the iterative loop for convergence during the outer iteration. More specifically, the lines 17-90 in the `powerflow_ex.cpp` are added for the iterative loop.
+
+
 
 One can dig into the `aggregated_cosim_118` folder for more information.

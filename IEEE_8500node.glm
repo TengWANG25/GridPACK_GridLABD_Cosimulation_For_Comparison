@@ -76891,5 +76891,3 @@ object currdump {
   filename Current_8500.csv;
 //  mode polar;
 }
-
-

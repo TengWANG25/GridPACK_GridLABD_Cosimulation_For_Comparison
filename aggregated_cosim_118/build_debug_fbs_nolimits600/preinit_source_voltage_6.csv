@@ -1,0 +1,11 @@
+# file...... aggregated_cosim_118/build_debug_fbs_nolimits600/preinit_source_voltage_6.csv
+# date...... Tue Apr  7 20:40:56 2026
+# user...... (null)
+# host...... (null)
+# target.... meter 6091
+# trigger... (none)
+# interval.. 1
+# limit..... 0
+# timestamp,voltage_A, voltage_B, voltage_C
+2000-09-01 12:00:00 PDT,+75165.9-2468.48j,-39720.7-63861.3j,-35445.2+66329.8j
+2000-09-01 12:00:01 PDT,+75165.9-2468.48j,-39720.7-63861.3j,-35445.2+66329.8j

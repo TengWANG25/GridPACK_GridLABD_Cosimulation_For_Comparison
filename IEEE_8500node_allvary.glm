@@ -76880,11 +76880,20 @@ object recorder {
   file "sub_measured_power.csv";
 }
 
+// Record the feeder-side transformer low-side bus so it matches the
+// OpenDSS regxfmr_hvmv_sub_lsb comparison point.
+object recorder {
+  parent regxfmr_HVMV_Sub_LSB;
+  property voltage_A, voltage_B, voltage_C;
+  interval 1;
+  file "sub_voltage.csv";
+}
+
 object recorder {
   parent HVMV_Sub_HSB;
   property voltage_A, voltage_B, voltage_C;
   interval 1;
-  file "sub_voltage.csv";
+  file "source_voltage.csv";
 }
 
 

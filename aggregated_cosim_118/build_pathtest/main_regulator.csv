@@ -1,0 +1,10 @@
+# file...... aggregated_cosim_118/build_pathtest/main_regulator.csv
+# date...... Tue Apr  7 20:54:48 2026
+# user...... (null)
+# host...... (null)
+# target.... regulator 5
+# trigger... (none)
+# interval.. 60
+# limit..... 0
+# timestamp,power_in_A.real,power_in_A.imag,power_in_B.real,power_in_B.imag,power_in_C.real,power_in_C.imag
+2000-09-01 12:00:00 PDT,+4.20153e+06,+437218,+4.02516e+06,+518825,+3.78441e+06,+55341.3

@@ -1,0 +1,13 @@
+# file...... aggregated_cosim_118/build_impedance_gain_test/sub_voltage.csv
+# date...... Wed Apr  8 01:25:23 2026
+# user...... (null)
+# host...... (null)
+# target.... node 6091
+# trigger... (none)
+# interval.. 1
+# limit..... 0
+# timestamp,voltage_A, voltage_B, voltage_C
+2000-09-01 12:00:00 PDT,+5505.2-3801.69j,-6045.07-2907.43j,+491.77+6747.54j
+2000-09-01 12:00:01 PDT,+5505.19-3801.68j,-6045.07-2907.45j,+491.766+6747.55j
+2000-09-01 12:00:02 PDT,+5505.17-3801.68j,-6045.08-2907.45j,+491.772+6747.55j
+2000-09-01 12:00:03 PDT,+5505.15-3801.68j,-6045.08-2907.45j,+491.776+6747.55j

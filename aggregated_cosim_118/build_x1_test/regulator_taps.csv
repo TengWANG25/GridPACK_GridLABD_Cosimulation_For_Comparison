@@ -1,0 +1,9 @@
+# file...... aggregated_cosim_118/build_x1_test/regulator_taps.csv
+# date...... Wed Apr  8 01:20:04 2026
+# user...... (null)
+# host...... (null)
+# target.... regulator 5
+# trigger... (none)
+# interval.. 60
+# limit..... 0
+# timestamp,tap_A,tap_B,tap_C,VREG2:tap_A,VREG2:tap_B,VREG2:tap_C,VREG3:tap_A,VREG3:tap_B,VREG3:tap_C,VREG4:tap_A,VREG4:tap_B,VREG4:tap_C

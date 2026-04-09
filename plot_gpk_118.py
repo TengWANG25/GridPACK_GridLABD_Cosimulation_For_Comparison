@@ -29,6 +29,8 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
+from plot_gld_debug import plot_voltage, read_gld_recorder_csv
+
 
 TIME_RE = re.compile(r"Time\s*\(s\)\s*:\s*([0-9]+(?:\.[0-9]+)?)")
 # Matches: Sa: (0.0415448,0.00586483)
@@ -230,11 +232,29 @@ def save_plots(df: pd.DataFrame, out_dir: Path, show: bool = False) -> None:
         plt.close("all")
 
 
+def save_distribution_voltage_plot(path: Path, out_dir: Path) -> None:
+    """Read a distribution-side recorder CSV and save voltage plots."""
+    df = read_gld_recorder_csv(path)
+    plot_voltage(df, out_dir, path.stem)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--in", dest="in_path", required=True, help="Input log-like CSV/text file (e.g., gpk_118.csv)")
     ap.add_argument("--out_csv", default="gpk_118_parsed.csv", help="Output parsed numeric CSV")
     ap.add_argument("--out_dir", default="plots", help="Directory to save plots (PNGs)")
+    ap.add_argument(
+        "--dist-voltage",
+        "--distribution-voltage",
+        dest="dist_voltage",
+        default=None,
+        help="Optional distribution-side voltage CSV (e.g., sub_voltage.csv)",
+    )
+    ap.add_argument(
+        "--downstream-voltage",
+        default=None,
+        help="Optional downstream distribution voltage CSV (e.g., downstream_voltage_A.csv)",
+    )
     ap.add_argument("--show", action="store_true", help="Show plots interactively instead of only saving PNGs")
     args = ap.parse_args()
 
@@ -250,6 +270,15 @@ def main() -> None:
 
     # Save plots
     save_plots(df, out_dir=out_dir, show=args.show)
+
+    for extra_voltage in [args.dist_voltage, args.downstream_voltage]:
+        if not extra_voltage:
+            continue
+        voltage_path = Path(extra_voltage)
+        if not voltage_path.exists():
+            raise FileNotFoundError(f"Distribution voltage file not found: {voltage_path}")
+        save_distribution_voltage_plot(voltage_path, out_dir=out_dir)
+        print(f"Wrote distribution voltage plots for: {voltage_path.resolve()}")
 
     print(f"Parsed records: {len(df)}")
     print(f"Wrote parsed CSV: {out_csv.resolve()}")

@@ -1,8 +1,10 @@
 #include "agg_pf_app.hpp"
 
 #include <complex>
+#include <cstdlib>
 #include <fstream>
 #include <iostream>
+#include <petscsys.h>
 #include <string>
 
 #include "gridpack/include/gridpack.hpp"
@@ -14,6 +16,28 @@ enum Parser { PTI23, PTI33 };
 
 constexpr double kSystemBaseMVA = 100.0;
 constexpr double kDegPerRad = 180.0 / 3.14159265358979323846;
+
+bool readBoolEnv(const char *name, bool default_value)
+{
+  if (const char *value = std::getenv(name)) {
+    const std::string flag(value);
+    if (flag == "1" || flag == "true" || flag == "TRUE" || flag == "on" || flag == "ON") {
+      return true;
+    }
+    if (flag == "0" || flag == "false" || flag == "FALSE" || flag == "off" || flag == "OFF") {
+      return false;
+    }
+    std::cerr << "[WARN] Invalid " << name << "='" << value
+              << "'. Using " << (default_value ? "true" : "false") << "\n";
+  }
+  return default_value;
+}
+
+bool solverDebugEnabled()
+{
+  static const bool enabled = readBoolEnv("TX_SOLVER_DEBUG", false);
+  return enabled;
+}
 
 int findBusIndex(const boost::shared_ptr<gridpack::powerflow::PFNetwork> &network,
                  int target_bus)
@@ -54,7 +78,9 @@ SolveResult AggregatedPFApp::execute(const char *xml_file,
 
   gridpack::utility::Configuration *config =
       gridpack::utility::Configuration::configuration();
-  config->enableLogging(&std::cout);
+  if (solverDebugEnabled()) {
+    config->enableLogging(&std::cout);
+  }
   if (!config->open(xml_file, world)) {
     std::cerr << "[ERR] Failed to open " << xml_file << "\n";
     return result;
@@ -177,6 +203,14 @@ SolveResult AggregatedPFApp::execute(const char *xml_file,
 
   if (world.rank() == 0 && !options.bus_voltage_file.empty()) {
     writeBusVoltagesCsv(network, options.bus_voltage_file);
+  }
+
+  // solver.configure(cursor) can register PETSc viewers for deferred destruction each solve.
+  // Clear that registry between co-simulation steps so long runs do not hit PETSc's 256-object cap.
+  const PetscErrorCode destroy_err = PetscObjectRegisterDestroyAll();
+  if (destroy_err != 0) {
+    std::cerr << "[ERR] PETSc cleanup failed with code " << destroy_err << "\n";
+    result.ok = false;
   }
 
   return result;

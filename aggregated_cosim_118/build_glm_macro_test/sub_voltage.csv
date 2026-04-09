@@ -1,0 +1,11 @@
+# file...... aggregated_cosim_118/build_glm_macro_test/sub_voltage.csv
+# date...... Wed Apr  8 01:35:17 2026
+# user...... (null)
+# host...... (null)
+# target.... node 6091
+# trigger... (none)
+# interval.. 1
+# limit..... 0
+# timestamp,voltage_A, voltage_B, voltage_C
+2000-09-01 12:00:00 PDT,+6002.49-3840.58j,-6315.84-3289j,+293.383+7157.37j
+2000-09-01 12:00:01 PDT,+5527.3-3806.44j,-6058.5-2924.66j,+481.478+6773.29j

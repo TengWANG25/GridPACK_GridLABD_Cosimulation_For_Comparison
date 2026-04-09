@@ -1,0 +1,11 @@
+# file...... aggregated_cosim_118/build_debug_nr600/preinit_dist_voltage_6.csv
+# date...... Tue Apr  7 20:37:19 2026
+# user...... (null)
+# host...... (null)
+# target.... node 6090
+# trigger... (none)
+# interval.. 1
+# limit..... 0
+# timestamp,voltage_A, voltage_B, voltage_C
+2000-09-01 12:00:00 PDT,+5669.3-3647.51j,-5993.15-3095.87j,+314.656+6757.3j
+2000-09-01 12:00:01 PDT,+5669.3-3647.51j,-5993.15-3095.88j,+314.657+6757.31j

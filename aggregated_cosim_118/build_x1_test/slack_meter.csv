@@ -1,0 +1,9 @@
+# file...... aggregated_cosim_118/build_x1_test/slack_meter.csv
+# date...... Wed Apr  8 01:20:04 2026
+# user...... (null)
+# host...... (null)
+# target.... meter 6092
+# trigger... (none)
+# interval.. 1
+# limit..... 59
+# timestamp,measured_voltage_A,measured_power_A,measured_voltage_B,measured_power_B,measured_voltage_C,measured_power_C

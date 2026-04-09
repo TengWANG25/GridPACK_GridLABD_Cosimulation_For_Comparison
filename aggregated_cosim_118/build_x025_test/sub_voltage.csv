@@ -1,0 +1,11 @@
+# file...... aggregated_cosim_118/build_x025_test/sub_voltage.csv
+# date...... Wed Apr  8 01:22:31 2026
+# user...... (null)
+# host...... (null)
+# target.... node 6091
+# trigger... (none)
+# interval.. 1
+# limit..... 0
+# timestamp,voltage_A, voltage_B, voltage_C
+2000-09-01 12:00:00 PDT,+5522.49-3790.31j,-6042.23-2922.42j,+477.838+6747.71j
+2000-09-01 12:00:01 PDT,+5503.37-3783.73j,-6029.27-2913.47j,+479.865+6732.61j

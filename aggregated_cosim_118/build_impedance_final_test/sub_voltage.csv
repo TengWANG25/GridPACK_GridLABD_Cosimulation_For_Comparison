@@ -1,0 +1,13 @@
+# file...... aggregated_cosim_118/build_impedance_final_test/sub_voltage.csv
+# date...... Wed Apr  8 01:32:13 2026
+# user...... (null)
+# host...... (null)
+# target.... node 6091
+# trigger... (none)
+# interval.. 1
+# limit..... 0
+# timestamp,voltage_A, voltage_B, voltage_C
+2000-09-01 12:00:00 PDT,+5457.64-3821.5j,-6046.17-2872.56j,+523.917+6737.36j
+2000-09-01 12:00:01 PDT,+5457.62-3821.5j,-6046.18-2872.57j,+523.913+6737.37j
+2000-09-01 12:00:02 PDT,+5457.59-3821.5j,-6046.18-2872.57j,+523.919+6737.37j
+2000-09-01 12:00:03 PDT,+5457.57-3821.5j,-6046.18-2872.57j,+523.924+6737.37j

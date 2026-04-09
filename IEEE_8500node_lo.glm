@@ -76858,6 +76858,29 @@ object recorder {
 	file main_regulator.csv;
 	property power_in_A.real,power_in_A.imag,power_in_B.real,power_in_B.imag,power_in_C.real,power_in_C.imag;
 };
+// Record the feeder-side transformer low-side bus so it matches the
+// OpenDSS regxfmr_hvmv_sub_lsb comparison point.
+object recorder {
+  parent HVMV_Sub_HSB;
+  property measured_power_A, measured_power_B, measured_power_C;
+  interval 1;
+  file "sub_measured_power.csv";
+}
+
+object recorder {
+  parent regxfmr_HVMV_Sub_LSB;
+  property voltage_A, voltage_B, voltage_C;
+  interval 1;
+  file "sub_voltage.csv";
+}
+
+object recorder {
+  parent HVMV_Sub_HSB;
+  property voltage_A, voltage_B, voltage_C;
+  interval 1;
+  file "source_voltage.csv";
+}
+
 object multi_recorder {
 	parent FEEDER_REG;
 	interval 60;
@@ -76878,5 +76901,4 @@ object currdump {
   filename Current_8500.csv;
 //  mode polar;
 }
-
 

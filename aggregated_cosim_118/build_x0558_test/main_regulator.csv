@@ -1,0 +1,9 @@
+# file...... aggregated_cosim_118/build_x0558_test/main_regulator.csv
+# date...... Wed Apr  8 01:21:06 2026
+# user...... (null)
+# host...... (null)
+# target.... regulator 5
+# trigger... (none)
+# interval.. 60
+# limit..... 0
+# timestamp,power_in_A.real,power_in_A.imag,power_in_B.real,power_in_B.imag,power_in_C.real,power_in_C.imag

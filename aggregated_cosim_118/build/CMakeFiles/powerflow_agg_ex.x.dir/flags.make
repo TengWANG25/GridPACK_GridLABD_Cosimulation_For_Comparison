@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/work/aggregated_cosim_118/.. -I/usr/lib/x86_64-linux-gnu/openmpi/include -I/usr/local/ga-5.8/include -I/usr/local/GridPACK/include -I/usr/local/helics/include
+CXX_INCLUDES = -I/work/aggregated_cosim_118/.. -I/usr/lib/x86_64-linux-gnu/openmpi/include -I/usr/local/ga-5.8/include -I/usr/local/GridPACK/include -I/usr/local/helics/include -I/usr/local/petsc-3.16.4/include
 
 CXX_FLAGS = 
 

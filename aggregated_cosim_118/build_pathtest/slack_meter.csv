@@ -1,0 +1,12 @@
+# file...... aggregated_cosim_118/build_pathtest/slack_meter.csv
+# date...... Tue Apr  7 20:54:48 2026
+# user...... (null)
+# host...... (null)
+# target.... meter 6092
+# trigger... (none)
+# interval.. 1
+# limit..... 59
+# timestamp,measured_voltage_A,measured_power_A,measured_voltage_B,measured_power_B,measured_voltage_C,measured_power_C
+2000-09-01 12:00:00 PDT,+79600+0j,+4.15454e+06+586223j,-39800-68935.6j,+3.78587e+06+408221j,-39800+68935.6j,+4.12436e+06+177941j
+2000-09-01 12:00:01 PDT,+75578.6-2091.8j,+4.25453e+06+1.02306e+06j,-39600.9-64407.1j,+3.76216e+06+672512j,-35977.8+66498.9j,+4.31193e+06+421381j
+2000-09-01 12:00:02 PDT,+75210.5-2423.13j,+4.26197e+06+1.07609e+06j,-39703.7-63922.6j,+3.75688e+06+693051j,-35506.7+66345.7j,+4.34115e+06+447152j

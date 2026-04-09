@@ -1,0 +1,11 @@
+# file...... aggregated_cosim_118/build_impedance_final_test/preinit_source_voltage_6.csv
+# date...... Wed Apr  8 01:32:05 2026
+# user...... (null)
+# host...... (null)
+# target.... meter 6091
+# trigger... (none)
+# interval.. 1
+# limit..... 0
+# timestamp,voltage_A, voltage_B, voltage_C
+2000-09-01 12:00:00 PDT,+75214-2417.74j,-39700.8-63928.3j,-35513.2+66346.1j
+2000-09-01 12:00:01 PDT,+75214-2417.74j,-39700.8-63928.3j,-35513.2+66346.1j

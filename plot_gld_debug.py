@@ -20,6 +20,12 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
+DEFAULT_VOLTAGE_BASE_KV = {
+    "source_voltage": 79.6,
+    "sub_voltage": 7.199558,
+    "downstream_voltage_A": 0.120,
+}
+
 MAG_ANG_RE = re.compile(
     r"^\s*(?P<mag>[+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)"
     r"(?P<sign>[+-])(?P<ang>\d+(?:\.\d+)?)[dD]\s*$"
@@ -126,7 +132,12 @@ def plot_measured_power(df: pd.DataFrame, outdir: Path, prefix: str):
     plt.tight_layout()
     plt.savefig(outdir / f"{prefix}_S_MVA.png", dpi=200)
 
-def plot_voltage(df: pd.DataFrame, outdir: Path, prefix: str):
+def plot_voltage(
+    df: pd.DataFrame,
+    outdir: Path,
+    prefix: str,
+    nominal_voltage_kv: float | None = None,
+):
     df = add_time_seconds(df)
 
     if {"col1", "col2", "col3"}.issubset(df.columns):
@@ -143,6 +154,9 @@ def plot_voltage(df: pd.DataFrame, outdir: Path, prefix: str):
         df[f"Vmag_{ph}_kV"] = np.abs(z) / 1e3
         df[f"Vang_{ph}_deg"] = np.degrees(np.angle(z))
 
+    if nominal_voltage_kv is None:
+        nominal_voltage_kv = DEFAULT_VOLTAGE_BASE_KV.get(prefix)
+
     plt.figure()
     for ph, _ in cols:
         plt.plot(df["t_seconds"], df[f"Vmag_{ph}_kV"], label=f"|V|{ph}")
@@ -153,6 +167,19 @@ def plot_voltage(df: pd.DataFrame, outdir: Path, prefix: str):
     plt.legend()
     plt.tight_layout()
     plt.savefig(outdir / f"{prefix}_Vmag_kV.png", dpi=200)
+
+    if nominal_voltage_kv and nominal_voltage_kv > 0:
+        plt.figure()
+        for ph, _ in cols:
+            df[f"Vmag_{ph}_pu"] = df[f"Vmag_{ph}_kV"] / nominal_voltage_kv
+            plt.plot(df["t_seconds"], df[f"Vmag_{ph}_pu"], label=f"|V|{ph}")
+        plt.xlabel("Time (s)")
+        plt.ylabel("Voltage magnitude (p.u.)")
+        plt.title(f"{prefix}: voltage magnitude")
+        plt.grid(True, alpha=0.3)
+        plt.legend()
+        plt.tight_layout()
+        plt.savefig(outdir / f"{prefix}_Vmag_pu.png", dpi=200)
 
     plt.figure()
     for ph, _ in cols:
@@ -169,7 +196,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--measured", default="sub_measured_power.csv")
     ap.add_argument("--voltage", default="sub_voltage.csv")
+    ap.add_argument(
+        "--voltage-base-kv",
+        type=float,
+        default=None,
+        help="Optional line-neutral nominal voltage base in kV for per-unit plots",
+    )
     ap.add_argument("--downstream-voltage", default=None)
+    ap.add_argument(
+        "--downstream-voltage-base-kv",
+        type=float,
+        default=None,
+        help="Optional line-neutral nominal voltage base in kV for downstream per-unit plots",
+    )
     ap.add_argument("--outdir", default="plots")
     ap.add_argument("--show", action="store_true")
     args = ap.parse_args()
@@ -188,7 +227,7 @@ def main():
     vv = Path(args.voltage)
     if vv.exists():
         dfV = read_gld_recorder_csv(vv)
-        plot_voltage(dfV, outdir, vv.stem)
+        plot_voltage(dfV, outdir, vv.stem, nominal_voltage_kv=args.voltage_base_kv)
         print(f"[OK] saved voltage plots to {outdir.resolve()}")
     else:
         print(f"[WARN] missing voltage file: {vv}")
@@ -197,7 +236,12 @@ def main():
         dv = Path(args.downstream_voltage)
         if dv.exists():
             dfDV = read_gld_recorder_csv(dv)
-            plot_voltage(dfDV, outdir, dv.stem)
+            plot_voltage(
+                dfDV,
+                outdir,
+                dv.stem,
+                nominal_voltage_kv=args.downstream_voltage_base_kv,
+            )
             print(f"[OK] saved downstream voltage plots to {outdir.resolve()}")
         else:
             print(f"[WARN] missing downstream voltage file: {dv}")

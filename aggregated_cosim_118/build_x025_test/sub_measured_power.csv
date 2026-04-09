@@ -1,0 +1,11 @@
+# file...... aggregated_cosim_118/build_x025_test/sub_measured_power.csv
+# date...... Wed Apr  8 01:22:31 2026
+# user...... (null)
+# host...... (null)
+# target.... meter 6092
+# trigger... (none)
+# interval.. 1
+# limit..... 0
+# timestamp,measured_power_A, measured_power_B, measured_power_C
+2000-09-01 12:00:00 PDT,+4.24688e+06+1.31537e+06j,+3.71222e+06+795094j,+4.43012e+06+592201j
+2000-09-01 12:00:01 PDT,+4.24237e+06+1.36224e+06j,+3.70454e+06+795496j,+4.46427e+06+613091j

@@ -1,0 +1,11 @@
+# file...... aggregated_cosim_118/build_cachetest2/preinit_dist_voltage_1.csv
+# date...... Wed Apr  8 01:00:10 2026
+# user...... (null)
+# host...... (null)
+# target.... node 6090
+# trigger... (none)
+# interval.. 1
+# limit..... 0
+# timestamp,voltage_A, voltage_B, voltage_C
+2000-09-01 12:00:00 PDT,+5725.17-3635.48j,-6009.93-3149.12j,+276.608+6797.8j
+2000-09-01 12:00:01 PDT,+5725.17-3635.48j,-6009.93-3149.12j,+276.609+6797.8j

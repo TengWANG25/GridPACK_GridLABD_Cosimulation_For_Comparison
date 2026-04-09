@@ -1,0 +1,11 @@
+# file...... aggregated_cosim_118/build_impedance_x0292_gain4_test/preinit_dist_voltage_2.csv
+# date...... Wed Apr  8 01:28:34 2026
+# user...... (null)
+# host...... (null)
+# target.... node 6090
+# trigger... (none)
+# interval.. 1
+# limit..... 0
+# timestamp,voltage_A, voltage_B, voltage_C
+2000-09-01 12:00:00 PDT,+5476.88-3816.18j,-6047.48-2885.44j,+512.28+6744.1j
+2000-09-01 12:00:01 PDT,+5476.85-3816.18j,-6047.48-2885.45j,+512.281+6744.1j

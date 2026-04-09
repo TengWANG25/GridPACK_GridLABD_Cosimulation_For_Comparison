@@ -1,0 +1,22 @@
+{
+  "name": "IEEE_8500node_IEEE118_gpk_AggregatedCoSimulation-HELICSRunner",
+  "broker": {
+    "coreType": "zmq",
+    "initString": "--federates=2 --localport=23501"
+  },
+  "stop_time": 3.0,
+  "federates": [
+    {
+      "name": "gld_fed",
+      "host": "localhost",
+      "exec": "gridlabd.sh /work/aggregated_cosim_118/build_impedance_x0295_gain5_test/IEEE_8500node_runtime.glm",
+      "directory": "/work"
+    },
+    {
+      "name": "gpk_fed_agg",
+      "host": "localhost",
+      "exec": "/usr/bin/env TX_INITIAL_V_REAL=0.944693 TX_INITIAL_V_IMAG=-0.030660300000000001 /bin/bash /work/aggregated_cosim_118/run_gpk_agg.sh /work/aggregated_cosim_118/build_impedance_x0295_gain5_test/118_runtime.xml",
+      "directory": "/work"
+    }
+  ]
+}

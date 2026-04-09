@@ -16,6 +16,7 @@ target_include_directories(powerflow_agg_ex.x
   /usr/local/ga-5.8/include
   /usr/local/GridPACK/include
   /usr/local/helics/include
+  /usr/local/petsc-3.16.4/include
   )
 
 set(LIBRARIES_NAMES

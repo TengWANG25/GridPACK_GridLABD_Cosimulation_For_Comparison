@@ -48,6 +48,21 @@ V_CANDIDATES = [
     "Vmag",
 ]
 
+SERIES_STYLES = {
+    "p": {
+        "a": {"color": "#0072B2", "linewidth": 2},
+        "b": {"color": "#CC79A7", "linestyle": "--", "linewidth": 2.4},
+    },
+    "q": {
+        "a": {"color": "#E69F00", "linewidth": 2},
+        "b": {"color": "#D55E00", "linestyle": "--", "linewidth": 2.4},
+    },
+    "v": {
+        "a": {"color": "#009E73", "linewidth": 2},
+        "b": {"color": "#000000", "linestyle": "--", "linewidth": 2.4},
+    },
+}
+
 
 @dataclass
 class CaseSeries:
@@ -207,8 +222,7 @@ def plot_cases(case_a: CaseSeries,
         case_a,
         case_a.p,
         hold_final_a,
-        color="tab:blue",
-        linewidth=2,
+        **SERIES_STYLES["p"]["a"],
         label=f"{case_a.label} P",
     )
     plot_series(
@@ -216,9 +230,7 @@ def plot_cases(case_a: CaseSeries,
         case_b,
         case_b.p,
         hold_final_b,
-        color="tab:blue",
-        linestyle="--",
-        linewidth=2,
+        **SERIES_STYLES["p"]["b"],
         label=f"{case_b.label} P",
     )
     plot_series(
@@ -226,8 +238,7 @@ def plot_cases(case_a: CaseSeries,
         case_a,
         case_a.q,
         hold_final_a,
-        color="tab:orange",
-        linewidth=2,
+        **SERIES_STYLES["q"]["a"],
         label=f"{case_a.label} Q",
     )
     plot_series(
@@ -235,9 +246,7 @@ def plot_cases(case_a: CaseSeries,
         case_b,
         case_b.q,
         hold_final_b,
-        color="tab:orange",
-        linestyle="--",
-        linewidth=2,
+        **SERIES_STYLES["q"]["b"],
         label=f"{case_b.label} Q",
     )
     axes[0].set_ylabel("Power")
@@ -250,8 +259,7 @@ def plot_cases(case_a: CaseSeries,
         case_a,
         case_a.v,
         hold_final_a,
-        color="tab:green",
-        linewidth=2,
+        **SERIES_STYLES["v"]["a"],
         label=f"{case_a.label} Bus 2 |V|",
     )
     plot_series(
@@ -259,9 +267,7 @@ def plot_cases(case_a: CaseSeries,
         case_b,
         case_b.v,
         hold_final_b,
-        color="tab:green",
-        linestyle="--",
-        linewidth=2,
+        **SERIES_STYLES["v"]["b"],
         label=f"{case_b.label} Bus 2 |V|",
     )
     axes[1].set_xlabel(f"Time ({time_unit_out})")

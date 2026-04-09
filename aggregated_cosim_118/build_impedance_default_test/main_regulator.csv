@@ -1,0 +1,10 @@
+# file...... aggregated_cosim_118/build_impedance_default_test/main_regulator.csv
+# date...... Wed Apr  8 01:34:20 2026
+# user...... (null)
+# host...... (null)
+# target.... regulator 5
+# trigger... (none)
+# interval.. 60
+# limit..... 0
+# timestamp,power_in_A.real,power_in_A.imag,power_in_B.real,power_in_B.imag,power_in_C.real,power_in_C.imag
+2000-09-01 12:00:00 PDT,+4.6124e+06,+1.20819e+06,+4.00143e+06,+901251,+3.77475e+06,+167057

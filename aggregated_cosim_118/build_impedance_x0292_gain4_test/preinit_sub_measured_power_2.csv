@@ -1,0 +1,11 @@
+# file...... aggregated_cosim_118/build_impedance_x0292_gain4_test/preinit_sub_measured_power_2.csv
+# date...... Wed Apr  8 01:28:34 2026
+# user...... (null)
+# host...... (null)
+# target.... meter 6091
+# trigger... (none)
+# interval.. 1
+# limit..... 0
+# timestamp,measured_power_A, measured_power_B, measured_power_C
+2000-09-01 12:00:00 PDT,+4.23293e+06+1.42026e+06j,+3.69522e+06+804817j,+4.49706e+06+646870j
+2000-09-01 12:00:01 PDT,+4.23286e+06+1.4204e+06j,+3.69518e+06+804735j,+4.4972e+06+646924j

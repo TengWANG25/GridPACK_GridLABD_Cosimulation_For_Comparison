@@ -1,0 +1,11 @@
+# file...... aggregated_cosim_118/build_debug_nr600/preinit_source_voltage_2.csv
+# date...... Tue Apr  7 20:37:10 2026
+# user...... (null)
+# host...... (null)
+# target.... meter 6091
+# trigger... (none)
+# interval.. 1
+# limit..... 0
+# timestamp,voltage_A, voltage_B, voltage_C
+2000-09-01 12:00:00 PDT,+75210.5-2423.18j,-39703.8-63922.6j,-35506.7+66345.8j
+2000-09-01 12:00:01 PDT,+75210.5-2423.18j,-39703.8-63922.6j,-35506.7+66345.8j

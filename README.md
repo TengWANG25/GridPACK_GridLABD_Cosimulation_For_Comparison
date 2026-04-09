@@ -34,6 +34,18 @@ python plot_gpk_118.py --in gpk_118.csv --out_dir plots
 
 ```
 
+To also plot the distribution-side voltage recorder output in the same run:
+
+```
+python plot_gpk_118.py --in gpk_118.csv --out_dir plots --dist-voltage sub_voltage.csv
+```
+
+If you also want a downstream node voltage plot:
+
+```
+python plot_gpk_118.py --in gpk_118.csv --out_dir plots --dist-voltage sub_voltage.csv --downstream-voltage downstream_voltage_A.csv
+```
+
 # Modification:
 
 - The feeder power is the summed power

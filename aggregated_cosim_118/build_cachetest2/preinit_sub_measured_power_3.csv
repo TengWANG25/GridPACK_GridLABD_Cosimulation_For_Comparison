@@ -1,0 +1,11 @@
+# file...... aggregated_cosim_118/build_cachetest2/preinit_sub_measured_power_3.csv
+# date...... Wed Apr  8 01:00:15 2026
+# user...... (null)
+# host...... (null)
+# target.... meter 6091
+# trigger... (none)
+# interval.. 1
+# limit..... 0
+# timestamp,measured_power_A, measured_power_B, measured_power_C
+2000-09-01 12:00:00 PDT,+4.26185e+06+1.07552e+06j,+3.75693e+06+692775j,+4.34086e+06+446876j
+2000-09-01 12:00:01 PDT,+4.26178e+06+1.07562e+06j,+3.7569e+06+692682j,+4.34098e+06+446920j
